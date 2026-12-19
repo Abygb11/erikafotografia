@@ -58,7 +58,8 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cat:nth-child(4){grid-column:1/span 3;margin-top:-2rem}.cat:nth-child(5){grid-column:4/span 5;margin-top:3rem}.cat:nth-child(6){grid-column:9/span 4}
 .cat:nth-child(7){grid-column:2/span 4}.cat:nth-child(8){grid-column:7/span 5;margin-top:3rem}
 .cat:nth-child(3),.cat:nth-child(6),.cat:nth-child(8),.cat:nth-child(11){text-align:right}
-.cat-img{overflow:hidden;background:var(--cream);position:relative}
+.cat:nth-child(3) .cat-img,.cat:nth-child(6) .cat-img,.cat:nth-child(8) .cat-img,.cat:nth-child(11) .cat-img{margin-left:auto}
+.cat-img{width:92%;overflow:hidden;background:var(--cream);position:relative}
 .cat-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .cat:hover .cat-img img,.cat:focus-visible .cat-img img{transform:scale(1.06)}
 .cat h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-top:.9rem;line-height:1.15}
@@ -111,7 +112,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cv-inner{padding:6rem clamp(1.2rem,4vw,3.5rem) 4rem;max-width:84rem;margin:0 auto}
 .cv-head{max-width:36rem;margin-bottom:3rem}
 .cv-head p{margin-top:1rem;font-family:var(--serif);font-size:1.5rem;color:var(--deep);line-height:1.35}
-.masonry{columns:3;column-gap:1.2rem}
+.masonry{columns:3;column-gap:1.2rem;max-width:72rem;margin-inline:auto}
 .m-item{break-inside:avoid;margin-bottom:1.2rem;overflow:hidden;cursor:zoom-in;background:var(--cream);border:0;padding:0;display:block;width:100%}
 .m-item img{width:100%;height:auto;transition:transform 1s var(--ease)}
 .m-item:hover img,.m-item:focus-visible img{transform:scale(1.045)}
@@ -145,6 +146,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   .cat{margin:0!important;width:100%}
   .cat:nth-child(n){text-align:left}
   .cat:nth-child(even){width:84%;align-self:flex-end;text-align:right}
+  .cat:nth-child(even) .cat-img{margin-left:auto}
   .phil-grid,.contact-grid{grid-template-columns:1fr}
   .exp-item,.exp-item:nth-child(n){grid-column:span 6;min-height:11rem}
   .masonry{columns:2;column-gap:.7rem}.m-item{margin-bottom:.7rem}
