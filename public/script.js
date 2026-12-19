@@ -99,7 +99,7 @@ SITE.categories.forEach((c, i) => {
   const b = document.createElement("button");
   b.className = "cat";
   b.type = "button";
-  b.innerHTML = `<div class="cat-img" style="aspect-ratio:${c.ratio}"><img loading="lazy" alt="${c.photos[0].label}: ${c.name}" src="${photoSrc(c.photos[0], c.ratio, c.tones, i + 2)}"></div><h3>${c.name}</h3><p>${c.desc}</p>`;
+  b.innerHTML = `<div class="cat-img" style="aspect-ratio:${c.ratio}"><img loading="${i < 3 ? "eager" : "lazy"}" decoding="async" alt="${c.photos[0].label}: ${c.name}" src="${photoSrc(c.photos[0], c.ratio, c.tones, i + 2)}"></div><h3>${c.name}</h3><p>${c.desc}</p>`;
   b.addEventListener("click", e => openCat(c, e));
   catsEl.appendChild(b);
 });
