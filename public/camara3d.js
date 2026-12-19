@@ -91,7 +91,7 @@ function init() {
   };
 
   /* ---------- Pantalla trasera ---------- */
-  const SW = 1.2, SH = .8, SX = -.4, SY = -.02, SZ = .563;
+  const SW = 1.2, SH = .8, SX = -.4, SY = -.02, SZ = .58;
   add(rbox(SW + .14, SH + .14, .05, .03), plastic, SX, SY, .545);
   const canvas = document.createElement("canvas"); canvas.width = 960; canvas.height = 640;
   const g = canvas.getContext("2d");
@@ -108,15 +108,15 @@ function init() {
     const y = .5 - j * .32;
     add(cyl(.07, .07, .04, 24), plastic, -1.15, y, .56);
     add(new THREE.CircleGeometry(.05, 24), iconMat(icons[a]), -1.15, y, .583);
-    hit(-1.15, y, .6, .12, a === "zoom" ? "zoomBtn" : a);
+    hit(-1.15, y, .6, .16, a === "zoom" ? "zoomBtn" : a);
   });
   add(cyl(.33, .33, .06), ribbed, .92, -.3, .56);
   add(cyl(.14, .14, .08, 32), metal, .92, -.3, .58);
   [["prev", -.23, 0, Math.PI], ["next", .23, 0, 0], ["catUp", 0, .23, Math.PI / 2], ["catDown", 0, -.23, -Math.PI / 2]].forEach(([a, dx, dy, rot]) => {
     const t = add(new THREE.CircleGeometry(.05, 3), new THREE.MeshBasicMaterial({ color: 0xffffff }), .92 + dx, -.3 + dy, .592); t.rotation.z = rot;
-    hit(.92 + dx, -.3 + dy, .62, .11, a);
+    hit(.92 + dx, -.3 + dy, .62, .12, a);
   });
-  hit(.92, -.3, .63, .1, "zoom");
+  hit(.92, -.3, .64, .08, "zoom");
 
   /* ---------- Montura y lente (apunta a -Z) ---------- */
   const lensG = new THREE.Group(); rig.add(lensG);
@@ -211,15 +211,15 @@ function init() {
   const el = renderer.domElement, ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   el.style.touchAction = "pan-y";
   const pick = e => { const r = el.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObject(rig, true)[0]; return h ? h.object.userData.act : undefined; };
-  let down = null, rotYt = reducedMotion ? -.3 : -1.7, rotXt = 0, hx = 0, hy = 0;
+  let down = null, rotYt = -.3, rotXt = .32, hx = 0, hy = 0;
   const VIEW = { screen: -.3, lens: Math.PI - .5 };
-  const snapTo = b => { rotYt = b + Math.round((rotYt - b) / (Math.PI * 2)) * Math.PI * 2; rotXt = 0; };
+  const snapTo = b => { rotYt = b + Math.round((rotYt - b) / (Math.PI * 2)) * Math.PI * 2; rotXt = b === VIEW.screen ? .32 : .12; };
   el.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, a: pick(e), moved: false }; try { el.setPointerCapture(e.pointerId); } catch (_) {} });
   el.addEventListener("pointermove", e => {
     hx = e.clientX / innerWidth - .5; hy = e.clientY / innerHeight - .5; cam.style.setProperty("--px", hx * 2);
     if (!down) { el.style.cursor = pick(e) ? "pointer" : "grab"; return; }
     if (Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 8) down.moved = true;
-    if (down.a !== "screen" && down.moved) { rotYt += (e.clientX - down.lx) * .009; rotXt = Math.max(-.5, Math.min(.5, rotXt + (e.clientY - down.ly) * .004)); }
+    if (down.a !== "screen" && down.moved) { rotYt += (e.clientX - down.lx) * .009; rotXt = Math.max(-.3, Math.min(.8, rotXt + (e.clientY - down.ly) * .004)); }
     down.lx = e.clientX; down.ly = e.clientY;
   });
   el.addEventListener("pointerup", e => {
@@ -231,24 +231,33 @@ function init() {
   const bind = (id, fn) => { const b = document.getElementById(id); if (b) b.addEventListener("click", fn); };
   bind("camBtnScreen", () => snapTo(VIEW.screen)); bind("camBtnLens", () => snapTo(VIEW.lens)); bind("camBtnShot", () => { snapTo(VIEW.screen); shutter(); });
 
+  /* ---------- Cuadritos de fotos (tira) ---------- */
+  const strip = document.getElementById("camStrip"); let lastI = -1;
+  if (strip) list.forEach((p, k) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.label); b.innerHTML = `<img alt="" src="${p.src}">`;
+    b.addEventListener("click", () => { const n = list.length; let d = mod(k - mod(tgt, n), n); if (d > n / 2) d -= n; tgt += d; snapTo(VIEW.screen); sDirty = true; });
+    strip.appendChild(b);
+  });
+  setTimeout(() => toast("¡Toca la pantalla! 👆"), 1500);
+
   /* ---------- Tamaño / encuadre ---------- */
   let W = 1, H = 1;
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight; renderer.setSize(W, H, false);
     camera.aspect = W / H; const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    camera.position.set(0, 0, Math.max(4.1 / (2 * t * camera.aspect), 3.9 / (2 * t))); camera.updateProjectionMatrix();
+    camera.position.set(0, 0, Math.max(3.55 / (2 * t * camera.aspect), 3.7 / (2 * t))); camera.updateProjectionMatrix();
   }
   addEventListener("resize", resize); resize();
 
   /* ---------- Bucle ---------- */
   let vis = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(stage);
-  let ry = rotYt, rx = 0, last = performance.now();
+  let ry = reducedMotion ? rotYt : -1.5, rx = rotXt, last = performance.now();
   function loop(now) {
     requestAnimationFrame(loop); if (!vis) return;
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     ry += (rotYt - ry) * .1; rx += (rotXt - rx) * .1;
     rig.rotation.y = ry + hx * .14; rig.rotation.x = rx - hy * .08;
-    if (!reducedMotion) { rig.position.y = -.05 + Math.sin(now / 1100) * .03; rig.rotation.z = Math.sin(now / 1700) * .012; } else rig.position.y = -.05;
+    if (!reducedMotion) { rig.position.y = -.16 + Math.sin(now / 1100) * .03; rig.rotation.z = Math.sin(now / 1700) * .012; } else rig.position.y = -.16;
     if (Math.abs(tgt - pos) > .002) { pos += (tgt - pos) * .18; sDirty = true; } else if (pos !== tgt) { pos = tgt; sDirty = true; }
     if (flashT > 0) { flashT = Math.max(0, flashT - dt * 3); sDirty = true; }
     if (blackT > 0) { blackT = Math.max(0, blackT - dt * 4); sDirty = true; }
@@ -256,7 +265,8 @@ function init() {
     if (press >= 0) { press += dt * 5; shutM.position.y = .98 - Math.sin(Math.min(1, press) * Math.PI) * .04; if (press >= 1) press = -1; }
     if (lensT < 1) { lensT = Math.min(1, lensT + dt * 2.5); const e = ease(lensT), a = lensOut ? e : 1 - e; lensG.position.z = -.3 * a; zoomRing.rotation.z = a * 1.2; }
     if (sDirty) { paintScreen(); sDirty = false; }
+    const ci = mod(Math.round(pos), list.length); if (ci !== lastI) { lastI = ci; if (strip) [...strip.children].forEach((b, k) => b.classList.toggle("on", k === ci)); }
     renderer.render(scene, camera);
   }
-  rig.position.y = -.05; paintScreen(); requestAnimationFrame(loop);
+  rig.position.y = -.16; paintScreen(); requestAnimationFrame(loop);
 }
