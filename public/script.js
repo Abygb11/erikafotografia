@@ -258,6 +258,7 @@ addEventListener("keydown", e => {
   let tick = false;
   function draw() {
     tick = false;
+    if (cam.classList.contains("is3d")) return;
     const total = cam.offsetHeight - innerHeight;
     const p = reduce ? .6 : cl(-cam.getBoundingClientRect().top / total);
     const W = rig.offsetWidth, H = rig.offsetHeight, sw = innerWidth, sh = innerHeight;
