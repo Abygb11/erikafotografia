@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotografía de historias y emociones | Momentos que merecen quedarse para siempre</title>
+<meta name="description" content="Fotografía de bebés, bodas, parejas, retratos, familias y celebraciones. Consulta disponibilidad para tu próxima sesión.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momentos que merecen quedarse para siempre">
+<meta property="og:description" content="Fotografía para contar historias, conservar emociones y celebrar la vida.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#galeria">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" data-site="name">Nombre de la fotógrafa</a>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" class="menu" aria-label="Principal">
+    <a href="#galeria">Portafolio</a>
+    <a href="#filosofia">Mi mirada</a>
+    <a href="#contacto" class="menu-cta">Reservar</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-photo" id="heroPhoto" role="img" aria-label="Fotografía principal de muestra"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <p class="hero-name" data-site="name">Nombre de la fotógrafa</p>
+      <h1>Hay momentos que merecen quedarse para siempre.</h1>
+      <p class="hero-sub">Fotografía para contar historias, conservar emociones y celebrar la vida.</p>
+      <a class="btn-ghost" href="#galeria">Descubrir mi trabajo</a>
+    </div>
+    <a class="scroll-cue" href="#galeria" aria-label="Desplazarse hacia abajo"><span>Desliza</span><i></i></a>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="gallery-sec" id="galeria">
+    <div class="sec-head">
+      <h2>Ocho maneras de guardar lo que importa</h2>
+      <p>Elige una historia y recórrela despacio.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <!-- FILOSOFÍA -->
+  <section class="phil" id="filosofia">
+    <div class="phil-grid">
+      <div class="phil-photo reveal" id="philPhoto" role="img" aria-label="Retrato de la fotógrafa (reemplazar)"></div>
+      <div class="phil-copy">
+        <h2>No se trata solamente de tomar fotografías. Se trata de conservar lo que sentimos.</h2>
+        <p data-site="about1">[Texto editable: cuenta aquí tu pasión por capturar momentos y cómo vives cada sesión.]</p>
+        <p data-site="about2">[Texto editable: describe tu forma de trabajar y cómo acompañas a tus clientes antes y durante la sesión.]</p>
+      </div>
+    </div>
+    <div class="exp" id="exp"></div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <h2>Tu próxima historia merece ser fotografiada.</h2>
+        <p class="lead">Cuéntame qué momento quieres conservar y hagámoslo inolvidable.</p>
+        <a class="btn-solid" id="waBtn" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <ul class="info">
+          <li><span>Instagram</span><a id="igLink" href="#" target="_blank" rel="noopener"></a></li>
+          <li><span>Teléfono</span><a id="phoneLink" href="#"></a></li>
+          <li><span>Correo</span><a id="mailLink" href="#"></a></li>
+          <li><span>Ubicación</span><b id="locText"></b></li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <label>Tipo de sesión
+          <select id="fType" required></select>
+        </label>
+        <label>Nombre
+          <input id="fName" type="text" autocomplete="name" required>
+        </label>
+        <label>Correo o teléfono
+          <input id="fContact" type="text" autocomplete="email" required>
+        </label>
+        <label>Fecha aproximada
+          <input id="fDate" type="text" placeholder="Ej. marzo, o el 14 de junio">
+        </label>
+        <label>Mensaje
+          <textarea id="fMsg" rows="4" placeholder="Cuéntame un poco sobre lo que imaginas"></textarea>
+        </label>
+        <button class="btn-solid" type="submit">Consultar disponibilidad</button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite">Al enviar, se abrirá WhatsApp con tu consulta ya escrita. La fecha queda sujeta a confirmación.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> <span data-site="name">Nombre de la fotógrafa</span></span>
+  <a href="#inicio">Volver al inicio</a>
+</footer>
+
+<!-- VISTA DE CATEGORÍA -->
+<div class="cat-view" id="catView" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+  <button class="close" id="cvClose" aria-label="Cerrar galería">Cerrar</button>
+  <div class="cv-inner">
+    <header class="cv-head">
+      <h2 id="cvTitle"></h2>
+      <p id="cvDesc"></p>
+    </header>
+    <div class="masonry" id="masonry"></div>
+    <div class="cv-end">
+      <button class="btn-solid" id="cvBook">Quiero esta sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- VISOR -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografía ampliada" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">Cerrar</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior">Anterior</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Foto siguiente">Siguiente</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
