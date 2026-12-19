@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#galeria">Saltar al contenido</a>
@@ -35,38 +35,31 @@
   <!-- CÁMARA INTERACTIVA -->
   <section class="cam" id="camara" aria-label="Cámara interactiva con mis fotografías">
     <div class="cam-stage">
-      <div class="sunset" aria-hidden="true">
-        <div class="sun"></div>
-        <div class="cloud" style="top:12%;animation-duration:110s"></div>
-        <div class="cloud" style="top:26%;width:46vw;animation-duration:150s;animation-delay:-60s"></div>
-        <div class="cloud" style="top:40%;opacity:.7;animation-duration:130s;animation-delay:-100s"></div>
-        <div class="hills" style="--k:-14;height:38vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120C150 60 300 150 480 100S800 40 1000 110 1150 90 1200 100V300H0Z" fill="#a24a86" opacity=".9"/></svg></div>
-        <div class="hills" style="--k:-28;height:30vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="animation-delay:-4s"><path d="M0 150C200 90 350 190 560 130S900 80 1200 160V300H0Z" fill="#5e2d6e"/></svg></div>
-        <div class="hills" style="--k:-46;height:22vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="animation-delay:-8s"><path d="M0 170C180 120 420 210 640 160S1000 120 1200 180V300H0Z" fill="#2a1646"/></svg></div>
-      </div>
+      <div class="cam-backdrop" aria-hidden="true"></div>
       <div class="cam-rig" id="camRig">
         <svg class="cam-body" id="camBody" viewBox="0 0 600 420" aria-hidden="true">
-          <rect x="270" y="28" width="60" height="12" rx="3" fill="#1b1b1c"/>
-          <path d="M205 92 L232 42 H368 L395 92Z" fill="#242426"/>
+          <rect x="270" y="28" width="60" height="12" rx="3" fill="#1a1918"/>
+          <path d="M205 92 L232 42 H368 L395 92Z" fill="#252321"/>
           <rect x="255" y="52" width="90" height="38" rx="9" fill="#151516"/>
-          <rect x="40" y="88" width="520" height="292" rx="28" fill="#2b2b2d" stroke="#3d3d40" stroke-width="2"/>
-          <rect x="72" y="66" width="76" height="24" rx="6" fill="#323235"/>
-          <rect x="468" y="68" width="56" height="22" rx="8" fill="#323235"/>
+          <rect x="40" y="88" width="520" height="292" rx="28" fill="#1c1b1a" stroke="#34322f" stroke-width="2"/>
+          <rect x="72" y="66" width="76" height="24" rx="6" fill="#2a2826"/>
+          <rect x="468" y="68" width="56" height="22" rx="8" fill="#2a2826"/>
           <rect x="98" y="108" width="284" height="214" rx="10" fill="#0d0d0e" stroke="#444" stroke-width="2"/>
-          <g fill="#1a1a1b" stroke="#444">
+          <g fill="#12110f" stroke="#444">
             <circle cx="62" cy="150" r="8"/><circle cx="62" cy="196" r="8"/><circle cx="62" cy="242" r="8"/><circle cx="62" cy="288" r="8"/>
             <circle cx="470" cy="150" r="15"/><circle cx="520" cy="160" r="11"/>
           </g>
-          <circle cx="478" cy="258" r="42" fill="#1a1a1b" stroke="#4a4a4d" stroke-width="2"/>
-          <circle cx="478" cy="258" r="26" fill="#2b2b2d" stroke="#4a4a4d"/>
-          <circle cx="478" cy="258" r="8" fill="#1a1a1b"/>
-          <rect x="420" y="340" width="110" height="16" rx="8" fill="#1a1a1b"/>
+          <circle cx="478" cy="258" r="42" fill="#12110f" stroke="#4a4742" stroke-width="2"/>
+          <circle cx="478" cy="258" r="26" fill="#1c1b1a" stroke="#4a4742"/>
+          <circle cx="478" cy="258" r="8" fill="#12110f"/>
+          <rect x="420" y="340" width="110" height="16" rx="8" fill="#12110f"/>
         </svg>
         <div class="cam-shot" id="camShot"></div>
       </div>
       <div class="cam-text" id="camText">
-        <h1>Toca la cámara y mira mis fotos</h1>
-        <p>Toca la pantalla, gira la cámara y aprieta el botón rojo.</p>
+        <p class="cam-eyebrow">Portafolio</p>
+        <h1>Mira mi trabajo a través del lente</h1>
+        <p class="cam-sub">Desliza la pantalla, gira la cámara y recorre cada historia.</p>
       </div>
       <div class="cam-toast" id="camToast" role="status" aria-live="polite"></div>
       <div class="cam-strip" id="camStrip" aria-label="Mis fotos"></div>
@@ -168,7 +161,7 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script src="script.js?v=3"></script>
-<script type="module" src="camara3d.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script type="module" src="camara3d.js?v=4"></script>
 </body>
 </html>

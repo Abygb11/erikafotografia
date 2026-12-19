@@ -245,16 +245,9 @@ addEventListener("keydown", e => {
   else if (e.key === "Escape") toggleMenu(false);
 });
 
-/* ============ Atardecer animado + respaldo de la cámara ============ */
+/* ============ Respaldo de la cámara (si no hay WebGL) ============ */
 (() => {
   const cam = $("#camara"); if (!cam) return;
-  const sky = $(".sunset", cam);
-  if (!reduce) for (let k = 0; k < 16; k++) {
-    const f = document.createElement("i"); f.className = "fly";
-    f.style.cssText = `left:${Math.random() * 100}%;top:${55 + Math.random() * 40}%;animation-duration:${6 + Math.random() * 8}s;animation-delay:-${Math.random() * 8}s`;
-    sky.appendChild(f);
-  }
-  addEventListener("pointermove", e => cam.style.setProperty("--px", (e.clientX / innerWidth - .5) * 2));
   // Si el navegador no tiene WebGL: cámara dibujada (SVG) con fotos que cambian al tocar
   addEventListener("load", () => setTimeout(() => {
     if (cam.classList.contains("is3d")) return;
