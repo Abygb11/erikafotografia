@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="61" fill="#493C34"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#D9CABB" stroke-width="1.5"/>
+  <text x="64" y="75" fill="#FAF8F4" font-family="Georgia,serif" font-size="42" font-style="italic" text-anchor="middle">EB</text>
+  <path d="M37 88h54" fill="none" stroke="#D9CABB" stroke-width="1"/>
+  <text x="64" y="101" fill="#F1EBE2" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" text-anchor="middle">FOTOGRAFÍA</text>
+</svg>

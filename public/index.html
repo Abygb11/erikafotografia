@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fotografía de historias y emociones | Momentos que merecen quedarse para siempre</title>
-<meta name="description" content="Fotografía de bebés, bodas, parejas, retratos, familias y celebraciones. Consulta disponibilidad para tu próxima sesión.">
+<title>Erika Bonilla Fotografía | Historias que merecen quedarse para siempre</title>
+<meta name="description" content="Fotografía de bebés, bodas, embarazo, parejas, retratos, familias y celebraciones por Erika Bonilla. Consulta disponibilidad para tu próxima sesión.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Momentos que merecen quedarse para siempre">
+<meta property="og:title" content="Erika Bonilla Fotografía">
 <meta property="og:description" content="Fotografía para contar historias, conservar emociones y celebrar la vida.">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo-erika.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#galeria">Saltar al contenido</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#inicio" data-site="name">Nombre de la fotógrafa</a>
+  <a class="brand" href="#inicio" aria-label="Erika Bonilla Fotografía, inicio">
+    <img class="brand-mark" src="logo-erika.png" alt="Erika Bonilla Fotografía">
+  </a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu" class="menu" aria-label="Principal">
     <a href="#galeria">Portafolio</a>
@@ -31,10 +33,9 @@
 <main>
   <!-- HERO -->
   <section class="hero" id="inicio">
-    <div class="hero-photo" id="heroPhoto" role="img" aria-label="Fotografía principal de muestra"></div>
+    <div class="hero-photo" id="heroPhoto" role="img" aria-label="Fotografía de una pareja de recién casados"></div>
     <div class="hero-shade"></div>
     <div class="hero-text">
-      <p class="hero-name" data-site="name">Nombre de la fotógrafa</p>
       <h1>Hay momentos que merecen quedarse para siempre.</h1>
       <p class="hero-sub">Fotografía para contar historias, conservar emociones y celebrar la vida.</p>
       <a class="btn-ghost" href="#galeria">Descubrir mi trabajo</a>
@@ -45,7 +46,7 @@
   <!-- GALERÍA -->
   <section class="gallery-sec" id="galeria">
     <div class="sec-head">
-      <h2>Ocho maneras de guardar lo que importa</h2>
+      <h2>Historias que merecen quedarse para siempre</h2>
       <p>Elige una historia y recórrela despacio.</p>
     </div>
     <div class="cats" id="cats"></div>
@@ -54,7 +55,7 @@
   <!-- FILOSOFÍA -->
   <section class="phil" id="filosofia">
     <div class="phil-grid">
-      <div class="phil-photo reveal" id="philPhoto" role="img" aria-label="Retrato de la fotógrafa (reemplazar)"></div>
+      <div class="phil-photo reveal" id="philPhoto" role="img" aria-label="Retrato fotográfico"></div>
       <div class="phil-copy">
         <h2>No se trata solamente de tomar fotografías. Se trata de conservar lo que sentimos.</h2>
         <p data-site="about1">[Texto editable: cuenta aquí tu pasión por capturar momentos y cómo vives cada sesión.]</p>
@@ -73,6 +74,7 @@
         <a class="btn-solid" id="waBtn" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         <ul class="info">
           <li><span>Instagram</span><a id="igLink" href="#" target="_blank" rel="noopener"></a></li>
+          <li><span>Facebook</span><a id="fbLink" href="#" target="_blank" rel="noopener"></a></li>
           <li><span>Teléfono</span><a id="phoneLink" href="#"></a></li>
           <li><span>Correo</span><a id="mailLink" href="#"></a></li>
           <li><span>Ubicación</span><b id="locText"></b></li>
@@ -86,7 +88,7 @@
           <input id="fName" type="text" autocomplete="name" required>
         </label>
         <label>Correo o teléfono
-          <input id="fContact" type="text" autocomplete="email" required>
+          <input id="fContact" type="text" autocomplete="email" placeholder="Opcional, para otro medio de contacto">
         </label>
         <label>Fecha aproximada
           <input id="fDate" type="text" placeholder="Ej. marzo, o el 14 de junio">
@@ -102,7 +104,7 @@
 </main>
 
 <footer class="foot">
-  <span>© <span id="year"></span> <span data-site="name">Nombre de la fotógrafa</span></span>
+  <span>© <span id="year"></span> <span data-site="name">Erika Bonilla</span> Fotografía</span>
   <a href="#inicio">Volver al inicio</a>
 </footer>
 

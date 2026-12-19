@@ -18,7 +18,9 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 /* NAV */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,4vw,3.5rem);color:var(--white);transition:background .4s,color .4s,padding .4s}
 .nav.solid{background:rgba(250,248,244,.94);backdrop-filter:blur(8px);color:var(--ink);padding-block:.7rem;box-shadow:0 1px 0 var(--beige)}
-.brand{font-family:var(--serif);font-size:1.5rem;text-decoration:none;font-weight:500}
+.brand{font-family:var(--serif);font-size:1.5rem;text-decoration:none;font-weight:500;display:flex;align-items:center;gap:.65rem}
+.brand-mark{display:block;width:clamp(145px,17vw,190px);height:auto;max-height:54px;object-fit:contain;flex:none}
+.nav.solid .brand-mark,body.menu-open .brand-mark{filter:brightness(0)}
 .menu{display:flex;gap:2.2rem;align-items:center}
 .menu a{text-decoration:none;font-size:.98rem;position:relative}
 .menu a:not(.menu-cta)::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -32,7 +34,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 
 /* HERO: la foto "se revela" como una copia en el cuarto oscuro */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:var(--deep)}
-.hero-photo{position:absolute;inset:-6% 0;background-size:cover;background-position:center;filter:sepia(.9) brightness(.35) blur(14px);transform:scale(1.12);animation:develop 3.2s var(--ease) .2s forwards}
+.hero-photo{position:absolute;inset:-6% 0;background-size:cover;background-position:center top;filter:sepia(.9) brightness(.35) blur(14px);transform:scale(1.12);animation:develop 3.2s var(--ease) .2s forwards}
 @keyframes develop{to{filter:sepia(0) brightness(1) blur(0);transform:scale(1)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,33,31,.35) 0%,rgba(36,33,31,.05) 40%,rgba(36,33,31,.72) 100%)}
 .hero-text{position:relative;padding:0 clamp(1.2rem,6vw,6rem) clamp(5rem,12vh,8rem);max-width:56rem;opacity:0;animation:fadein 1.6s var(--ease) 1.4s forwards}
@@ -55,6 +57,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .cat:nth-child(1){grid-column:1/span 5}.cat:nth-child(2){grid-column:6/span 4;margin-top:5rem}.cat:nth-child(3){grid-column:10/span 3}
 .cat:nth-child(4){grid-column:1/span 3;margin-top:-2rem}.cat:nth-child(5){grid-column:4/span 5;margin-top:3rem}.cat:nth-child(6){grid-column:9/span 4}
 .cat:nth-child(7){grid-column:2/span 4}.cat:nth-child(8){grid-column:7/span 5;margin-top:3rem}
+.cat:nth-child(3),.cat:nth-child(6),.cat:nth-child(8),.cat:nth-child(11){text-align:right}
 .cat-img{overflow:hidden;background:var(--cream);position:relative}
 .cat-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .cat:hover .cat-img img,.cat:focus-visible .cat-img img{transform:scale(1.06)}
@@ -140,7 +143,8 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   body.menu-open .nav{color:var(--ink)}
   .cats{display:flex;flex-direction:column;gap:2rem}
   .cat{margin:0!important;width:100%}
-  .cat:nth-child(even){width:84%;align-self:flex-end}
+  .cat:nth-child(n){text-align:left}
+  .cat:nth-child(even){width:84%;align-self:flex-end;text-align:right}
   .phil-grid,.contact-grid{grid-template-columns:1fr}
   .exp-item,.exp-item:nth-child(n){grid-column:span 6;min-height:11rem}
   .masonry{columns:2;column-gap:.7rem}.m-item{margin-bottom:.7rem}
