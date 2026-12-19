@@ -31,21 +31,19 @@
 </header>
 
 <main>
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="hero-photo" id="heroPhoto" role="img" aria-label="Fotografía de una pareja de recién casados"></div>
-    <div class="hero-shade"></div>
-    <div class="hero-text">
-      <h1>Hay momentos que merecen quedarse para siempre.</h1>
-      <p class="hero-sub">Fotografía para contar historias, conservar emociones y celebrar la vida.</p>
-      <a class="btn-ghost" href="#galeria">Descubrir mi trabajo</a>
-    </div>
-    <a class="scroll-cue" href="#camara" aria-label="Desplazarse hacia abajo"><span>Desliza</span><i></i></a>
-  </section>
-
-  <!-- CÁMARA (scroll) -->
-  <section class="cam" id="camara" aria-label="Cada historia, un encuadre">
+  <div id="inicio"></div>
+  <!-- CÁMARA INTERACTIVA -->
+  <section class="cam" id="camara" aria-label="Cámara interactiva con mis fotografías">
     <div class="cam-stage">
+      <div class="sunset" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud" style="top:12%;animation-duration:110s"></div>
+        <div class="cloud" style="top:26%;width:46vw;animation-duration:150s;animation-delay:-60s"></div>
+        <div class="cloud" style="top:40%;opacity:.7;animation-duration:130s;animation-delay:-100s"></div>
+        <div class="hills" style="--k:-14;height:38vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120C150 60 300 150 480 100S800 40 1000 110 1150 90 1200 100V300H0Z" fill="#a24a86" opacity=".9"/></svg></div>
+        <div class="hills" style="--k:-28;height:30vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="animation-delay:-4s"><path d="M0 150C200 90 350 190 560 130S900 80 1200 160V300H0Z" fill="#5e2d6e"/></svg></div>
+        <div class="hills" style="--k:-46;height:22vh"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" style="animation-delay:-8s"><path d="M0 170C180 120 420 210 640 160S1000 120 1200 180V300H0Z" fill="#2a1646"/></svg></div>
+      </div>
       <div class="cam-rig" id="camRig">
         <svg class="cam-body" id="camBody" viewBox="0 0 600 420" aria-hidden="true">
           <rect x="270" y="28" width="60" height="12" rx="3" fill="#1b1b1c"/>
@@ -67,12 +65,19 @@
         <div class="cam-shot" id="camShot"></div>
       </div>
       <div class="cam-text" id="camText">
-        <h2>Cada historia, un encuadre.</h2>
-        <p>Una mirada atenta, luz natural y el tiempo para que todo suceda.</p>
+        <h1>Toca la cámara y mira mis fotos</h1>
+        <p>Toca la pantalla, gira la cámara y aprieta el botón rojo.</p>
       </div>
+      <div class="cam-toast" id="camToast" role="status" aria-live="polite"></div>
+      <div class="cam-ui">
+        <button type="button" id="camBtnScreen">Ver fotos</button>
+        <button type="button" id="camBtnLens">Ver lente</button>
+        <button type="button" id="camBtnShot" class="go">Sacar foto</button>
+        <a href="#galeria">Ver portafolio ↓</a>
+      </div>
+      <div class="cam-flash" id="camFlash"></div>
     </div>
   </section>
-
   <!-- GALERÍA -->
   <section class="gallery-sec" id="galeria">
     <div class="sec-head">

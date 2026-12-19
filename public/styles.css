@@ -162,26 +162,38 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   .reveal,.rise{clip-path:none;opacity:1;transform:none}
 }
 
-/* ===== Cámara con scroll ===== */
-.cam{position:relative;height:320svh;background:var(--ink)}
-.cam-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 55%,#2e2926,var(--ink) 70%)}
-.cam-rig{position:relative;width:min(92vw,780px);aspect-ratio:600/420;transform-style:preserve-3d;will-change:transform,opacity}
+/* ===== Cámara interactiva + atardecer ===== */
+.cam{position:relative;background:#2b1b4f}
+.cam-stage{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;place-items:center}
+.sunset{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#2b1b4f 0%,#7a3b8f 25%,#e0577a 52%,#ff9a62 75%,#ffd28a 100%);background-size:100% 230%;animation:tod 40s ease-in-out infinite alternate}
+@keyframes tod{from{background-position:0 0}to{background-position:0 100%}}
+.sun{position:absolute;left:50%;bottom:24%;width:min(46vw,300px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fffbe0 0 28%,#ffe08a 30%,#ffa94d 55%,rgba(255,140,90,0) 71%);animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{from{translate:0 0;scale:1}to{translate:0 -3vh;scale:1.08}}
+.cloud{position:absolute;left:-40vw;width:38vw;min-width:200px;height:9vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,220,230,.8),rgba(255,170,190,0) 70%);filter:blur(6px);animation:drift linear infinite}
+@keyframes drift{to{transform:translateX(150vw)}}
+.hills{position:absolute;left:-5%;width:110%;bottom:0;transition:transform .4s ease-out;transform:translateX(calc(var(--px,0)*var(--k)*1px))}
+.hills svg{width:100%;height:100%;display:block;animation:sway 12s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateY(6px)}}
+.fly{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 3px rgba(255,220,130,.8);animation:fly 10s ease-in-out infinite alternate}
+@keyframes fly{0%{transform:translate(0,0);opacity:.2}50%{opacity:1}100%{transform:translate(40px,-60px);opacity:.3}}
+.cam3d-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab;touch-action:pan-y}
+.cam-rig{position:relative;z-index:2;width:min(92vw,780px);aspect-ratio:600/420}
 .cam-body{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
-.cam-shot{position:absolute;overflow:hidden;background:var(--deep);will-change:left,top,width,height}
+.cam-shot{position:absolute;overflow:hidden;background:var(--deep);cursor:pointer}
 .cam-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
 .cam-shot img.on{opacity:1}
-.cam-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 40%);pointer-events:none}
-.cam-text{position:absolute;inset:0;display:grid;place-content:center;gap:1rem;text-align:center;padding:0 1.5rem;color:var(--white);opacity:0;pointer-events:none}
-.cam-text h2{font-size:clamp(2.2rem,6vw,4.6rem)}
-.cam-text p{color:var(--cream);font-size:clamp(1rem,1.6vw,1.25rem)}
-@media (prefers-reduced-motion:reduce){
-  .cam{height:auto}.cam-stage{position:relative;min-height:100svh}
-  .cam-text{position:relative;opacity:1;margin-top:2rem}.cam-stage{grid-auto-flow:row;place-content:center}
-}
-
-/* Cámara 3D (Three.js) */
-.cam3d-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.cam3d-shot{position:absolute;overflow:hidden;background:var(--deep) center top/cover no-repeat;will-change:left,top,width,height}
 .cam.is3d .cam-rig{display:none}
-.cam.is3d .cam-text{place-content:center start;text-align:left;max-width:36rem;padding-left:clamp(1.5rem,7vw,6rem)}
-@media (max-width:760px){.cam.is3d .cam-text{place-content:end center;text-align:center;padding:0 1.5rem 12svh;max-width:none}}
+.cam:not(.is3d) .cam-ui button{display:none}
+.cam-text{position:absolute;left:0;right:0;top:clamp(4.6rem,11vh,6.4rem);z-index:3;text-align:center;padding:0 1.2rem;color:var(--white);pointer-events:none;text-shadow:0 2px 16px rgba(60,10,70,.65)}
+.cam-text h1{font-size:clamp(1.9rem,5.4vw,3.6rem)}
+.cam-text p{margin-top:.5rem;color:var(--cream);font-size:clamp(1rem,1.6vw,1.2rem)}
+.cam-ui{position:absolute;left:0;right:0;bottom:clamp(1rem,4vh,2rem);z-index:3;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:0 1rem}
+.cam-ui button,.cam-ui a{font:500 1rem var(--sans);color:var(--white);text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:rgba(36,20,56,.55);backdrop-filter:blur(8px);border-radius:99px;padding:.7rem 1.25rem;transition:transform .15s}
+.cam-ui button:active,.cam-ui a:active{transform:scale(.95)}
+.cam-ui .go{background:#ffd27a;color:#3b1450;border-color:transparent}
+.cam-toast{position:absolute;z-index:3;left:50%;bottom:clamp(4.6rem,13vh,6rem);transform:translate(-50%,10px);opacity:0;transition:.3s;background:rgba(36,20,56,.8);color:#fff;padding:.5rem 1.1rem;border-radius:99px;pointer-events:none;white-space:nowrap}
+.cam-toast.on{opacity:1;transform:translate(-50%,0)}
+.cam-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.cam-flash.go{animation:camflash .5s ease-out}
+@keyframes camflash{0%{opacity:.95}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sunset,.sun,.cloud,.hills svg,.fly{animation:none}}
