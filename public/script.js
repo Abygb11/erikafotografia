@@ -245,3 +245,38 @@ addEventListener("keydown", e => {
   } else if (!view.hidden && e.key === "Escape") closeCat();
   else if (e.key === "Escape") toggleMenu(false);
 });
+
+/* ============ Cámara con scroll ============ */
+(() => {
+  const cam = $("#camara"); if (!cam) return;
+  const rig = $("#camRig"), shot = $("#camShot"), txt = $("#camText"), body = $("#camBody");
+  const srcs = [...new Set([SITE.heroPhoto.src, ...SITE.categories.map(c => c.photos[0].src)].filter(Boolean))].slice(0, 5);
+  srcs.forEach((s, i) => { const im = new Image(); im.src = s; im.alt = ""; im.decoding = "async"; shot.appendChild(im); });
+  const imgs = [...shot.children];
+  const L = { x: .183, y: .286, w: .433, h: .452 };            // pantalla LCD dentro del SVG
+  const cl = v => Math.min(1, Math.max(0, v)), lerp = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
+  let tick = false;
+  function draw() {
+    tick = false;
+    const total = cam.offsetHeight - innerHeight;
+    const p = reduce ? .6 : cl(-cam.getBoundingClientRect().top / total);
+    const W = rig.offsetWidth, H = rig.offsetHeight, sw = innerWidth, sh = innerHeight;
+    const t = ease(cl(p / .35));
+    shot.style.left = lerp((W - sw) / 2, L.x * W, t) + "px";
+    shot.style.top = lerp((H - sh) / 2, L.y * H, t) + "px";
+    shot.style.width = lerp(sw, L.w * W, t) + "px";
+    shot.style.height = lerp(sh, L.h * H, t) + "px";
+    shot.style.borderRadius = lerp(0, 6, t) + "px";
+    body.style.opacity = cl((p - .1) / .22);
+    const r = ease(cl((p - .35) / .4));
+    rig.style.transform = `perspective(1400px) rotateY(${lerp(0, -16, r)}deg) rotateX(${lerp(0, 5, r)}deg) scale(${lerp(1, 1.06, r)})`;
+    const on = Math.round(cl((p - .3) / .5) * (imgs.length - 1));
+    imgs.forEach((im, i) => im.classList.toggle("on", i === on));
+    const o = reduce ? 1 : ease(cl((p - .82) / .14));
+    rig.style.opacity = reduce ? 1 : 1 - o;
+    rig.style.filter = o ? `blur(${o * 10}px)` : "";
+    txt.style.opacity = o; txt.style.transform = `translateY(${(1 - o) * 24}px)`;
+  }
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); draw();
+})();
