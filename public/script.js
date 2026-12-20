@@ -236,7 +236,6 @@ if (loc) {
   loc.textContent = C.location || "[Pendiente de completar]";
   loc.classList.toggle("placeholder", !C.location);
 }
-$("#igBtn").href = C.instagramUrl || "#";
 }
 renderContact();
 
@@ -244,7 +243,6 @@ function waUrl(text) {
   return `https://wa.me/${C.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
 function updateWaBtn() {
-  $("#waBtn").href = waUrl(`Hola, me gustaría consultar disponibilidad para una sesión de ${fType.value.toLowerCase()}.`);
 }
 fType.addEventListener("change", updateWaBtn);
 updateWaBtn();
