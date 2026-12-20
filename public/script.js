@@ -19,7 +19,7 @@ const SITE = {
     email: "",
     location: ""    // ej. "San José, Costa Rica"
   },
-  heroPhoto: { src: "fotos/boda.jpeg", label: "Boda", tones: ["#D9CABB", "#8B7665"] },
+  heroPhoto: { src: "fotos/unicas.jpeg", label: "Familia", tones: ["#D9CABB", "#8B7665"] },
   // Sin src = se muestra un espacio reservado. Reemplazar por una foto de Erika trabajando.
   aboutPhoto: { src: "fotos/erika.jpeg", label: "Erika trabajando", tones: ["#F1EBE2", "#8B7665"] },
   categories: [
