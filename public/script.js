@@ -107,19 +107,38 @@ renderAbout();
 $("#year").textContent = new Date().getFullYear();
 
 // Categorías
-const catsEl = $("#cats");
-function renderCats() {
-catsEl.innerHTML = "";
-SITE.categories.forEach((c, i) => {
-  const b = document.createElement("button");
-  b.className = "cat";
-  b.type = "button";
-  b.innerHTML = `<div class="cat-img" style="aspect-ratio:${c.ratio}"><img loading="${i < 3 ? "eager" : "lazy"}" decoding="async" alt="${c.photos[0].label}: ${c.name}" src="${photoSrc(c.photos[0], c.ratio, c.tones, i + 2)}"></div><h3>${c.name}</h3><p>${c.desc}</p>`;
-  b.addEventListener("click", e => openCat(c, e));
-  catsEl.appendChild(b);
-});
+// Galería editorial con filtros
+const G_TAGS = { bebes: "Bebés", parejas: "Parejas", bodas: "Bodas", familias: "Familias", cumpleanos: "Cumpleaños", retratos: "Retratos", profesional: "Retratos" };
+const G_FILTERS = ["Todos", "Familias", "Bebés", "Parejas", "Bodas", "Retratos", "Cumpleaños"];
+const G_ALL = SITE.categories.flatMap(c => c.photos.filter(p => p.src).map(p => ({ src: p.src, label: p.label, ratio: p.ratio, tag: G_TAGS[c.id] || "", cat: c.name })));
+const gFil = $("#gFilters"), gGrid = $("#gGrid");
+let gCur = [], gActive = "Todos";
+function gRender(tag) {
+  gActive = tag;
+  gCur = G_ALL.filter(p => tag === "Todos" || p.tag === tag);
+  gGrid.innerHTML = "";
+  gCur.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "g-item"; b.style.setProperty("--d", i * 60 + "ms");
+    b.setAttribute("aria-label", `Ampliar: ${p.label}`);
+    b.innerHTML = `<img loading="${i < 4 ? "eager" : "lazy"}" decoding="async" src="${p.src}" alt="${p.label} (${p.cat})" style="aspect-ratio:${p.ratio}">`;
+    b.addEventListener("click", () => { items = gCur.map(q => ({ src: q.src, alt: `${q.label} (${q.cat})`, label: q.label })); openLb(i); });
+    gGrid.appendChild(b);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => gGrid.classList.remove("swap")));
 }
-renderCats();
+G_FILTERS.forEach(t => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", t === "Todos");
+  b.addEventListener("click", () => {
+    if (t === gActive) return;
+    gFil.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    gGrid.classList.add("swap");
+    setTimeout(() => gRender(t), reduce ? 0 : 280);
+  });
+  gFil.appendChild(b);
+});
+
 
 // Experiencias
 const expEl = $("#exp");
@@ -272,6 +291,8 @@ addEventListener("keydown", e => {
   } else if (!view.hidden && e.key === "Escape") closeCat();
   else if (e.key === "Escape") toggleMenu(false);
 });
+
+gRender("Todos");
 
 /* ============ Respaldo de la cámara (si no hay WebGL) ============ */
 (() => {

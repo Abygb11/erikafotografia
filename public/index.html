@@ -18,8 +18,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="image" href="fotos/boda.jpeg">
-<link rel="stylesheet" href="styles.css?v=4">
-<link rel="stylesheet" href="extra.css?v=1">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="extra.css?v=2">
 </head>
 <body>
 <a class="skip" href="#galeria">Saltar al contenido</a>
@@ -30,11 +30,11 @@
   </a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   <nav id="menu" class="menu" aria-label="Principal">
-    <a href="#galeria">Portafolio</a>
+    <a href="#galeria">Mi trabajo</a>
     <a href="#paquetes">Paquetes</a>
     <a href="#filosofia">Sobre Erika</a>
-    <a href="#contacto" class="menu-cta">Reservar</a>
   </nav>
+  <a class="book-pill" href="#contacto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Reservar sesión</span></a>
 </header>
 
 <main>
@@ -47,21 +47,22 @@
       <h1>Historias que merecen quedarse para siempre</h1>
       <p class="hero-sub">Maternidad, bebés, parejas, bodas y familias, contadas con luz natural y mucho cariño.</p>
       <div class="hero-cta">
-        <a class="btn-solid btn-light" href="#galeria">Explorar portafolio</a>
+        <a class="btn-solid btn-light" href="#galeria">Ver mi trabajo</a>
         <a class="btn-ghost" id="heroWa" href="#contacto" target="_blank" rel="noopener">Contacta ya</a>
       </div>
     </div>
-    <a class="scroll-cue" href="#galeria" aria-label="Ir al portafolio"><i></i>Portafolio</a>
+    <a class="scroll-cue" href="#galeria" aria-label="Ir a mi trabajo"><i></i>Mi trabajo</a>
   </section>
 
   <!-- PORTAFOLIO -->
   <section class="gallery-sec" id="galeria">
-    <div class="sec-head">
-      <p class="eyebrow">Portafolio</p>
-      <h2>Elige una historia y recórrela despacio</h2>
-      <p>Cada categoría reúne el trabajo de Erika en ese tipo de sesión.</p>
+    <div class="sec-head g-head">
+      <p class="eyebrow">Mi trabajo</p>
+      <h2>Momentos que merecen quedarse</h2>
+      <p>Una mirada a las historias que he tenido el privilegio de fotografiar.</p>
     </div>
-    <div class="cats" id="cats"></div>
+    <div class="g-filters" id="gFilters" role="group" aria-label="Filtrar fotografías por categoría"></div>
+    <div class="g-grid" id="gGrid" aria-live="polite"></div>
   </section>
 
   <!-- PAQUETES -->
@@ -206,7 +207,7 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script src="app.js?v=1"></script>
 <script type="module" src="camara3d.js?v=5"></script>
 </body>
