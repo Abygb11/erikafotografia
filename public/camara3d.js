@@ -545,7 +545,7 @@ function init() {
     camera.aspect = W / H;
     const top = H * 0.08, bottom = H * 0.92, hr = bottom - top, cy = H / 2;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    baseDist = Math.max(CONTENT_H * H / (hr * 2 * t), CONTENT_W / (2 * t * camera.aspect * 0.95));
+    baseDist = Math.max(CONTENT_H * H / (hr * 2 * t), CONTENT_W / (2 * t * camera.aspect * 0.95)) * (innerWidth >= 901 ? 1.3 : 1);
     camera.setViewOffset(W, H, 0, H / 2 - cy, W, H);
     sDirty = true;
   }

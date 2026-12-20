@@ -95,8 +95,10 @@ const photoSrc = (p, ratio, tones, seed) => p.src || sample(p.label, ratio, tone
 function renderAbout() {
   document.querySelectorAll('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site] || ""; });
   const ph = $("#philPhoto");
+  const image = ph.querySelector(".phil-image");
   ph.classList.toggle("ph-empty", !SITE.aboutPhoto.src);
-  ph.style.backgroundImage = SITE.aboutPhoto.src ? `url("${SITE.aboutPhoto.src}")` : "none";
+  image.src = SITE.aboutPhoto.src;
+  image.alt = SITE.aboutPhoto.label;
 }
 renderAbout();
 $("#year").textContent = new Date().getFullYear();
