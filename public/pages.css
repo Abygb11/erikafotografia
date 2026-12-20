@@ -1,0 +1,80 @@
+/* Páginas separadas, menú y guías animadas */
+.menu a{white-space:nowrap}
+.menu .menu-cta{background:var(--ink);color:var(--ivory);border-color:var(--ink);padding:.5rem 1.3rem;transition:background .3s,color .3s}
+.nav:not(.solid) .menu-cta{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+body.menu-open .menu .menu-cta{background:var(--ink);color:var(--ivory)}
+.menu .menu-cta:hover{opacity:.85}
+body[data-page="galeria"] .menu a[data-route="galeria"]::after,
+body[data-page="paquetes"] .menu a[data-route="paquetes"]::after,
+body[data-page="camara"] .menu a[data-route="camara"]::after,
+body[data-page="personal"] .menu a[data-route="personal"]::after{transform:scaleX(1)}
+@media (max-width:1100px){.menu{gap:1.3rem}.menu a{font-size:.9rem}}
+@media (max-width:900px){.menu{gap:1.4rem;font-size:1.5rem}.menu a{font-size:inherit}}
+
+/* Cada página arranca con espacio para la barra */
+#galeria,#paquetes,#filosofia,#contacto{min-height:100svh;padding-top:clamp(6rem,12vh,8rem)}
+.foot{margin-top:0}
+
+/* Inicio: guía en movimiento hacia el menú */
+.hero-nav{position:absolute;left:0;right:0;bottom:1.3rem;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:0 1rem}
+.hero-nav-title{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);opacity:0;animation:fadein 1s ease 2.2s forwards,navTitle 2s ease-in-out 3.2s infinite}
+.hero-nav-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.hero-nav-chips a{position:relative;text-decoration:none;color:var(--white);font-size:.9rem;padding:.5rem 1rem;border:1px solid rgba(255,255,255,.55);background:rgba(36,33,31,.35);backdrop-filter:blur(6px);border-radius:99px;opacity:0;animation:chipIn .8s var(--ease) calc(2.4s + var(--i)*.15s) forwards,chipBob 2.6s ease-in-out calc(3.4s + var(--i)*.25s) infinite}
+.hero-nav-chips a::after{content:"";position:absolute;inset:-1px;border-radius:99px;border:1px solid rgba(255,255,255,.8);opacity:0;animation:chipRing 2.6s ease-out calc(3.4s + var(--i)*.25s) infinite}
+.hero-nav-chips a.chip-cta{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+@keyframes chipIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes chipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes chipRing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.25,1.7)}}
+@keyframes navTitle{0%,100%{opacity:.55}50%{opacity:1}}
+.hero-text{padding-bottom:clamp(8rem,18vh,10rem)!important}
+
+/* Puntos que señalan el menú (escritorio) y el botón (celular) mientras estás en inicio */
+@media (min-width:901px){
+  body[data-page="inicio"] .menu a{position:relative}
+  body[data-page="inicio"] .menu a::before{content:"";position:absolute;left:50%;top:-12px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:currentColor;animation:dotPoint 1.6s ease-in-out 3s 8}
+}
+@keyframes dotPoint{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-5px);opacity:1}}
+@media (max-width:900px){
+  body[data-page="inicio"] .burger::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1.5px solid currentColor;animation:burgerRing 1.8s ease-out 2.8s 10}
+}
+@keyframes burgerRing{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
+@media (max-width:600px){.hero-nav-chips a{font-size:.82rem;padding:.45rem .85rem}.hero-text{padding-bottom:11rem!important}}
+
+/* Portafolio */
+.portfolio-title{font-family:"Playfair Display",var(--serif);font-style:italic;font-weight:500;font-size:clamp(3rem,8vw,5.5rem);color:#49382F;letter-spacing:.01em;line-height:1.05}
+.cat-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;max-width:76rem;margin:0 auto}
+.cat-card{position:relative;aspect-ratio:3/4;border:0;padding:0;overflow:hidden;cursor:pointer;background:var(--beige);border-radius:6px;color:var(--white);text-align:left}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(36,33,31,.78))}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card span,.cat-card small{position:absolute;left:1rem;z-index:1}
+.cat-card span{bottom:1.8rem;font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.8rem)}
+.cat-card small{bottom:.8rem;font-size:.8rem;opacity:.85}
+@media (max-width:900px){.cat-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
+.g-view{max-width:76rem;margin:0 auto}
+.g-back{background:none;border:0;font:500 .95rem var(--sans);color:#49382F;cursor:pointer;padding:.4rem 0;margin-bottom:.6rem}
+.g-back:hover{text-decoration:underline}
+.g-view-title{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3rem);color:#49382F;font-weight:500;margin-bottom:1.2rem}
+.g-view .g-filters{display:none}
+
+/* Cámara: página propia, sin scroll */
+html:has(body[data-page="camara"]){overflow:hidden}
+body[data-page="camara"] .foot{display:none}
+#camara{padding-top:0!important;min-height:0!important}
+#camara .cam-stage{min-height:0;height:100svh}
+.cam-title{position:absolute;left:0;right:0;top:clamp(4.8rem,11vh,6.5rem);z-index:3;text-align:center;padding:0 1.2rem;pointer-events:none}
+.cam-title h2{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:500;color:var(--ink)}
+.cam-hint{position:absolute;z-index:3;left:50%;bottom:clamp(1.4rem,6vh,3rem);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.25rem;text-align:center;width:min(92vw,22rem);padding:.9rem 1.2rem;border-radius:18px;background:rgba(250,248,244,.82);backdrop-filter:blur(8px);color:var(--ink);pointer-events:none;box-shadow:0 8px 30px rgba(73,60,52,.15);transition:opacity .6s,transform .6s}
+.cam-hint.gone{opacity:0;transform:translate(-50%,12px)}
+.cam-hint strong{font-family:var(--serif);font-size:1.5rem;font-weight:500}
+.cam-hint small{font-size:.85rem;color:var(--deep);line-height:1.4}
+.cam-hint-icon{width:54px;height:54px;color:var(--coffee)}
+.cam-hint-icon svg{width:100%;height:100%;animation:hintSpin 5s linear infinite}
+.cam-hint-icon .tap{transform-origin:32px 32px;animation:hintTap 1.4s ease-in-out infinite}
+@keyframes hintSpin{to{transform:rotate(360deg)}}
+@keyframes hintTap{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.3);opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-nav-chips a,.hero-nav-title{opacity:1;animation:none}
+  .hero-nav-chips a::after,.menu a::before,.burger::after,.cam-hint-icon svg,.cam-hint-icon .tap{animation:none!important}
+}

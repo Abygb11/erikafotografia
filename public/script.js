@@ -293,7 +293,9 @@ function goToRoute(route, { push = true, behavior = reduce ? "auto" : "smooth" }
   const path = `/${route}`;
   if (push && location.pathname !== path) history.pushState({ route }, "", path);
   toggleMenu(false);
-  section.scrollIntoView({ behavior });
+  document.body.dataset.page = route;
+  scrollTo({ top: 0, behavior: "auto" });
+  document.dispatchEvent(new CustomEvent("route", { detail: route }));
 }
 window.navigateToRoute = route => goToRoute(route);
 document.addEventListener("click", e => {
