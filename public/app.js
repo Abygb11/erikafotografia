@@ -7,8 +7,9 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   const li = a => (a || []).map(t => `<li>${esc(t)}</li>`).join("");
 
-  const pkgMsg = (c, p) => `Hola Erika, estoy interesada en el ${p.name} de fotografía de ${c.name.toLowerCase()}. Me gustaría recibir más información y consultar disponibilidad.`;
-  const catMsg = c => `Hola Erika, me gustaría recibir información sobre las sesiones de ${c.name.toLowerCase()}. ¿Podemos conversar sobre opciones y disponibilidad?`;
+  const nm = c => (c.msg || c.name).toLowerCase();
+  const pkgMsg = (c, p) => `Hola Erika, estoy interesada en el ${p.name} de fotografía de ${nm(c)}. Me gustaría recibir más información y consultar disponibilidad.`;
+  const catMsg = c => `Hola Erika, me gustaría recibir información sobre las sesiones de ${nm(c)}. ¿Podemos conversar sobre opciones y disponibilidad?`;
 
   function renderTabs() {
     tabs.innerHTML = "";
@@ -57,7 +58,7 @@
         <p>Cada historia es distinta. Escríbeme y te comparto las opciones, los detalles y la disponibilidad para esta sesión.</p>
       </div>`}
       ${notes}`;
-    panel.querySelector("[data-gal]").addEventListener("click", () => openCat(c));
+    panel.querySelector("[data-gal]").addEventListener("click", () => gGoto(c.id));
     panel.classList.remove("fade"); void panel.offsetWidth; panel.classList.add("fade");
   }
 

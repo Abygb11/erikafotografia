@@ -19,14 +19,14 @@ const SITE = {
     email: "",
     location: ""    // ej. "San José, Costa Rica"
   },
-  heroPhoto: { src: "fotos/boda.jpeg", label: "Boda", tones: ["#D9CABB", "#8B7665"] },
+  heroPhoto: { src: "fotos/pareja-ventana.jpg", label: "Pareja", tones: ["#D9CABB", "#8B7665"] },
   // Sin src = se muestra un espacio reservado. Reemplazar por una foto de Erika trabajando.
   aboutPhoto: { src: "fotos/erika.jpeg", label: "Erika trabajando", tones: ["#F1EBE2", "#8B7665"] },
   categories: [
     { id: "embarazo", name: "Maternidad", form: "Maternidad", collection: "Memorias antes de conocerte", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
       desc: "Cada espera tiene una historia única. Conservá para siempre la belleza de uno de los momentos más especiales de tu vida.",
       packageCover: { src: "fotos/embarazo2.jpeg", label: "Sesión de maternidad en blanco y negro" },
-      photos: [{ label: "La espera más bonita", ratio: "4/5", src: "fotos/embarazo.jpeg" }],
+      photos: [{ label: "Sesión de maternidad en blanco y negro", ratio: "3/4", src: "fotos/embarazo2.jpeg" }],
       extras: ["Fondo digital: ₡5.000 adicionales.", "Vestuario extra de stock o telas: ₡5.000.", "Cada persona extra: ₡2.000."],
       conditions: ["Las fotografías se entregan entre 3 y 4 días después de la sesión.", "El pago es adelantado."],
       packages: [
@@ -34,32 +34,26 @@ const SITE = {
         { id: "m2", name: "Paquete #2", price: 25000, photosText: "15 fotografías digitales", wardrobesText: "2 vestuarios (stock o personal)", peopleText: "3 personas" },
         { id: "m3", name: "Paquete #3", price: 35000, photosText: "15 fotografías digitales", wardrobesText: "3 vestuarios (stock o personal)", peopleText: "4 personas o 1 mascota" }
       ] },
-    { id: "bebes", name: "Bebés y recién nacidos", form: "Bebés", collection: "Pequeños momentos, recuerdos eternos", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
-      desc: "Los primeros días, tan pequeños y tan para siempre.",
-      photos: [
-        { label: "Un sueño recién llegado", ratio: "4/5", src: "fotos/bebe.jpeg" },
-        { label: "Hermanos para siempre", ratio: "3/4", src: "fotos/bebe2.jpeg" }
-      ], packages: [] },
+    { id: "bebes", name: "Infantil", form: "Infantil", msg: "niños y bebés", collection: "Pequeños momentos, recuerdos eternos", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
+      desc: "Recién nacidos, bebés y niños: los primeros años, tan pequeños y tan para siempre.",
+      photos: [{ label: "Hermanos para siempre", ratio: "3/4", src: "fotos/bebe2.jpeg" }], packages: [] },
     { id: "parejas", name: "Parejas", form: "Parejas", collection: "Historias de dos", ratio: "1/1", tones: ["#D9CABB", "#493C34"],
       desc: "Cómplices, cercanos, naturales y sin posar.",
-      photos: [{ label: "Una historia de dos", ratio: "3/4", src: "fotos/pareja.jpeg" }], packages: [] },
+      photos: [{ label: "Una historia de dos", ratio: "1240/1600", src: "fotos/pareja-estudio-oscuro.jpg" }], packages: [] },
     { id: "bodas", name: "Bodas", form: "Bodas", collection: "Un día, una historia para siempre", ratio: "3/4", tones: ["#FAF8F4", "#8B7665"],
       desc: "El día en que todo se dice sin palabras.",
       photos: [{ label: "Un día para recordar", ratio: "3/4", src: "fotos/boda.jpeg" }], packages: [] },
     { id: "familias", name: "Familias", form: "Familias", collection: "Donde comienza todo", ratio: "1/1", tones: ["#FAF8F4", "#D9CABB"],
       desc: "Conexión, cariño y el ruido bonito de estar juntos.",
-      photos: [
-        { label: "Una familia reunida", ratio: "3/4", src: "fotos/familiar.jpeg" },
-        { label: "Un legado compartido", ratio: "4/3", src: "fotos/unicas.jpeg" }
-      ], packages: [] },
+      photos: [{ label: "Juntos en estudio", ratio: "1186/1600", src: "fotos/familia-dueto.jpg" }], packages: [] },
     { id: "cumpleanos", name: "Cumpleaños", form: "Cumpleaños", collection: "", ratio: "3/4", tones: ["#8B7665", "#F1EBE2"],
       desc: "Velas, risas y un año más, celebrado con alegría y elegancia.",
-      photos: [{ label: "Un día de celebración", ratio: "3/4", src: "fotos/cumpleanos.jpeg" }], packages: [] },
+      photos: [{ label: "Un día de celebración", ratio: "1258/1600", src: "fotos/cumple-caballito.jpg" }], packages: [] },
     { id: "retratos", name: "Retratos individuales", form: "Retratos individuales", collection: "", ratio: "4/5", tones: ["#8B7665", "#24211F"],
       desc: "Retratos personales y sesiones de estilo editorial: tu personalidad, tal como eres.",
       photos: [
-        { label: "Un retrato con carácter", ratio: "4/5", src: "fotos/retrato.jpeg" },
-        { label: "Una sesión para ti", ratio: "4/5", src: "fotos/individuales.jpeg" }
+        { label: "Un retrato con carácter", ratio: "1200/1600", src: "fotos/retrato-estudio-beige.jpg" },
+        { label: "Una sesión para ti", ratio: "1134/1600", src: "fotos/retrato-azul-silla.jpg" }
       ], packages: [] },
     { id: "profesional", name: "Fotografía profesional", form: "Fotografía profesional", collection: "", ratio: "3/2", tones: ["#F1EBE2", "#493C34"],
       desc: "Perfiles personales, fotografía corporativa y retratos para uso profesional.",
@@ -107,38 +101,106 @@ function renderAbout() {
 renderAbout();
 $("#year").textContent = new Date().getFullYear();
 
-// Categorías
-// Galería editorial con filtros
-const G_TAGS = { bebes: "Bebés", parejas: "Parejas", bodas: "Bodas", familias: "Familias", cumpleanos: "Cumpleaños", retratos: "Retratos", profesional: "Retratos" };
-const G_FILTERS = ["Todos", "Familias", "Bebés", "Parejas", "Bodas", "Retratos", "Cumpleaños"];
-const G_ALL = SITE.categories.flatMap(c => c.photos.filter(p => p.src).map(p => ({ src: p.src, label: p.label, ratio: p.ratio, tag: G_TAGS[c.id] || "", cat: c.name })));
-const gFil = $("#gFilters"), gGrid = $("#gGrid");
-let gCur = [], gActive = "Todos";
-function gRender(tag) {
-  gActive = tag;
-  gCur = G_ALL.filter(p => tag === "Todos" || p.tag === tag);
+// Galería editorial: Sesiones y Eventos. Para agregar fotos nuevas añade una línea a G_PHOTOS
+// (g = grupo, c = categoría, s = subcategoría de Infantil). Las categorías sin fotos no se muestran.
+const G_GROUPS = [{ id: "todo", name: "Portafolio" }, { id: "sesiones", name: "Sesiones" }, { id: "eventos", name: "Eventos" }];
+const G_CATS = [
+  { id: "retratos", name: "Retratos", groups: ["sesiones"] },
+  { id: "parejas", name: "Parejas", groups: ["sesiones"] },
+  { id: "familias", name: "Familias", groups: ["sesiones"] },
+  { id: "infantil", name: "Infantil", groups: ["sesiones"], subs: [["recien", "Recién nacidos"], ["bebes", "Bebés"], ["ninos", "Niños"]] },
+  { id: "maternidad", name: "Maternidad", groups: ["sesiones"] },
+  { id: "bodas", name: "Bodas", groups: ["eventos"] },
+  { id: "cumpleanos", name: "Cumpleaños", groups: ["sesiones", "eventos"] },
+  { id: "eventos", name: "Eventos", groups: ["eventos"] }
+];
+const G_MIN = 1; // mínimo de fotos para mostrar una categoría
+const G_PHOTOS = [
+  { src: "fotos/boda.jpeg", w: 773, h: 768, g: "eventos", c: "bodas", alt: "Novios abrazados entre vegetación" },
+  { src: "fotos/embarazo.jpeg", w: 790, h: 768, g: "sesiones", c: "maternidad", alt: "Mujer embarazada con vestido azul claro y tela al viento" },
+  { src: "fotos/recien-nacido-canasto.jpg", w: 720, h: 960, g: "sesiones", c: "infantil", s: "recien", alt: "Recién nacido envuelto en un canasto" },
+  { src: "fotos/familia-estudio.jpg", w: 1284, h: 1600, g: "sesiones", c: "familias", alt: "Familia con una bebé en estudio" },
+  { src: "fotos/retrato-azul-saco.jpg", w: 1244, h: 1600, g: "sesiones", c: "retratos", alt: "Retrato de mujer joven con saco al hombro" },
+  { src: "fotos/pareja.jpeg", w: 768, h: 973, g: "sesiones", c: "parejas", alt: "Pareja abrazada entre decoración natural" },
+  { src: "fotos/infantil-bebe-mono.jpg", w: 725, h: 960, g: "sesiones", c: "infantil", s: "bebes", alt: "Bebé con moño rosado" },
+  { src: "fotos/cumpleanos.jpeg", w: 768, h: 1018, g: "sesiones", c: "cumpleanos", alt: "Joven con corona en sesión de cumpleaños" },
+  { src: "fotos/familia-caballos.jpg", w: 1600, h: 1060, g: "sesiones", c: "familias", alt: "Familia al aire libre con caballos" },
+  { src: "fotos/retrato.jpeg", w: 768, h: 948, g: "sesiones", c: "retratos", alt: "Retrato de mujer sonriendo" },
+  { src: "fotos/recien-nacido-verde.jpg", w: 1226, h: 1600, g: "sesiones", c: "infantil", s: "recien", alt: "Recién nacido dormido en un moisés blanco" },
+  { src: "fotos/maternidad-pareja-ecografia.jpg", w: 1294, h: 1600, g: "sesiones", c: "maternidad", alt: "Pareja con ecografías y zapatitos de bebé" },
+  { src: "fotos/pareja-estudio-oscuro.jpg", w: 1240, h: 1600, g: "sesiones", c: "parejas", alt: "Pareja bailando sobre fondo oscuro" },
+  { src: "fotos/infantil-bombero.jpg", w: 1204, h: 1600, g: "sesiones", c: "infantil", s: "ninos", alt: "Niño disfrazado de bombero" },
+  { src: "fotos/cumple-quince-rosa.jpg", w: 1190, h: 1600, g: "sesiones", c: "cumpleanos", alt: "Joven con corona y globos rosados" },
+  { src: "fotos/unicas.jpeg", w: 1115, h: 768, g: "sesiones", c: "familias", alt: "Perfiles de tres generaciones en blanco y negro" },
+  { src: "fotos/retrato-camisa-blanca.jpg", w: 1200, h: 1600, g: "sesiones", c: "retratos", alt: "Retrato de mujer con camisa blanca" },
+  { src: "fotos/infantil-bebe-flores.jpg", w: 1200, h: 1600, g: "sesiones", c: "infantil", s: "bebes", alt: "Bebé sentada junto a un canasto de flores" },
+  { src: "fotos/maternidad-detalle.jpg", w: 736, h: 960, g: "sesiones", c: "maternidad", alt: "Detalle de maternidad con tul blanco" },
+  { src: "fotos/evento-graduacion.jpg", w: 1210, h: 1600, g: "eventos", c: "eventos", alt: "Retrato de graduación con toga y birrete" },
+  { src: "fotos/familiar.jpeg", w: 768, h: 1024, g: "sesiones", c: "familias", alt: "Familia reunida en estudio" },
+  { src: "fotos/infantil-nino-globos.jpg", w: 1226, h: 1600, g: "sesiones", c: "infantil", s: "ninos", alt: "Niño sonriendo entre globos" },
+  { src: "fotos/retrato-hombre-traje.jpg", w: 1186, h: 1600, g: "sesiones", c: "retratos", alt: "Retrato de hombre con traje oscuro" },
+  { src: "fotos/bebe.jpeg", w: 768, h: 914, g: "sesiones", c: "infantil", s: "recien", alt: "Recién nacida sobre fondo rosado" },
+  { src: "fotos/individuales.jpeg", w: 768, h: 948, g: "sesiones", c: "retratos", alt: "Retrato de joven con camisa verde" }
+];
+const G_NAME = { recien: "Recién nacidos", bebes: "Bebés", ninos: "Niños" };
+G_CATS.forEach(c => { G_NAME[c.id] = c.name; });
+const gFil = $("#gFilters"), gGrid = $("#gGrid"), gGroupEl = $("#gGroups"), gSubEl = $("#gSub");
+const gSt = { group: "todo", cat: "todos", sub: "todos" };
+let gCur = [], gTimer = 0, gColsN = 0;
+const gInGroup = p => gSt.group === "todo" || p.g === gSt.group;
+const gCatList = () => G_CATS.filter(c => G_PHOTOS.filter(p => gInGroup(p) && p.c === c.id).length >= G_MIN);
+const gSubList = c => (c.subs || []).filter(([id]) => G_PHOTOS.some(p => gInGroup(p) && p.c === c.id && p.s === id));
+function gMk(label, pressed, fn) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", pressed);
+  b.addEventListener("click", fn); return b;
+}
+function gChips() {
+  gGroupEl.innerHTML = ""; gFil.innerHTML = ""; gSubEl.innerHTML = "";
+  G_GROUPS.forEach(g => gGroupEl.appendChild(gMk(g.name, g.id === gSt.group, () => gSet({ group: g.id, cat: "todos", sub: "todos" }))));
+  gFil.appendChild(gMk("Todos", gSt.cat === "todos", () => gSet({ cat: "todos", sub: "todos" })));
+  gCatList().forEach(c => gFil.appendChild(gMk(c.name, gSt.cat === c.id, () => gSet({ cat: c.id, sub: "todos" }))));
+  const cur = G_CATS.find(c => c.id === gSt.cat), subs = cur ? gSubList(cur) : [];
+  gSubEl.classList.toggle("on", subs.length > 1);
+  if (subs.length > 1) {
+    gSubEl.appendChild(gMk("Todos", gSt.sub === "todos", () => gSet({ sub: "todos" })));
+    subs.forEach(([id, n]) => gSubEl.appendChild(gMk(n, gSt.sub === id, () => gSet({ sub: id }))));
+  }
+}
+const gCols = () => innerWidth < 1100 ? 2 : 3;
+function gLayout() {
+  const n = gColsN = gCols(), cols = Array.from({ length: n }, () => { const d = document.createElement("div"); d.className = "g-col"; return d; });
+  const h = Array(n).fill(0);
   gGrid.innerHTML = "";
   gCur.forEach((p, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.className = "g-item"; b.style.setProperty("--d", i * 60 + "ms");
-    b.setAttribute("aria-label", `Ampliar: ${p.label}`);
-    b.innerHTML = `<img loading="${i < 4 ? "eager" : "lazy"}" decoding="async" src="${p.src}" alt="${p.label} (${p.cat})" style="aspect-ratio:${p.ratio}">`;
-    b.addEventListener("click", () => { items = gCur.map(q => ({ src: q.src, alt: `${q.label} (${q.cat})`, label: q.label })); openLb(i); });
-    gGrid.appendChild(b);
+    b.type = "button"; b.className = "g-item"; b.style.setProperty("--d", Math.min(i, 9) * 70 + "ms");
+    b.setAttribute("aria-label", `Ampliar: ${p.alt}`);
+    b.innerHTML = `<img loading="${i < 4 ? "eager" : "lazy"}" decoding="async" src="${p.src}" width="${p.w}" height="${p.h}" alt="${p.alt}"><span class="g-tag">${G_NAME[p.s] || G_NAME[p.c]}</span>`;
+    b.addEventListener("click", () => { items = gCur.map(q => ({ src: q.src, alt: q.alt, label: G_NAME[q.s] || G_NAME[q.c] })); openLb(i); });
+    const k = h.indexOf(Math.min(...h)); cols[k].appendChild(b); h[k] += p.h / p.w;
   });
-  requestAnimationFrame(() => requestAnimationFrame(() => gGrid.classList.remove("swap")));
+  cols.forEach(c => gGrid.appendChild(c));
 }
-G_FILTERS.forEach(t => {
-  const b = document.createElement("button");
-  b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", t === "Todos");
-  b.addEventListener("click", () => {
-    if (t === gActive) return;
-    gFil.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    gGrid.classList.add("swap");
-    setTimeout(() => gRender(t), reduce ? 0 : 280);
-  });
-  gFil.appendChild(b);
-});
+function gSet(patch, instant) {
+  Object.assign(gSt, patch);
+  if (!gCatList().some(c => c.id === gSt.cat)) { gSt.cat = "todos"; gSt.sub = "todos"; }
+  gChips();
+  gGrid.classList.add("swap");
+  clearTimeout(gTimer);
+  gTimer = setTimeout(() => {
+    gCur = G_PHOTOS.filter(p => gInGroup(p) && (gSt.cat === "todos" || p.c === gSt.cat) && (gSt.sub === "todos" || p.s === gSt.sub));
+    gLayout();
+    requestAnimationFrame(() => requestAnimationFrame(() => gGrid.classList.remove("swap")));
+  }, reduce || instant ? 0 : 280);
+}
+addEventListener("resize", () => { if (gCols() !== gColsN) { clearTimeout(gTimer); gTimer = setTimeout(gLayout, 150); } });
+// Ir a la galería con un filtro (lo usa "Ver galería" en Paquetes)
+const G_FROM_PK = { embarazo: "maternidad", bebes: "infantil", parejas: "parejas", bodas: "bodas", familias: "familias", cumpleanos: "cumpleanos", retratos: "retratos", profesional: "retratos" };
+window.gGoto = id => {
+  gSet({ group: "todo", cat: G_FROM_PK[id] || "todos", sub: "todos" }, true);
+  $("#galeria").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+};
 
 
 // Experiencias
@@ -276,14 +338,22 @@ $("#cvBook").addEventListener("click", () => {
 
 /* ============ Visor ampliado ============ */
 const lb = $("#lightbox"), lbImg = $("#lbImg");
-function showLb() { const p = items[idx]; lbImg.src = p.src; lbImg.alt = p.alt; $("#lbCap").textContent = `${p.label} · ${idx + 1} de ${items.length}`; }
-function openLb(i) { idx = i; showLb(); lb.hidden = false; $("#lbClose").focus(); }
-function closeLb() { lb.hidden = true; }
+let lbFocus = null;
+function showLb() {
+  const p = items[idx]; lbImg.src = p.src; lbImg.alt = p.alt;
+  $("#lbCap").textContent = `${p.label} · ${idx + 1} / ${items.length}`;
+  [1, -1].forEach(d => { const q = items[(idx + d + items.length) % items.length]; if (q) new Image().src = q.src; });
+}
+function openLb(i) { idx = i; lbFocus = document.activeElement; showLb(); lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbClose").focus(); }
+function closeLb() { lb.hidden = true; document.body.style.overflow = view.hidden ? "" : "hidden"; if (lbFocus) lbFocus.focus(); }
 const step = d => { idx = (idx + d + items.length) % items.length; showLb(); };
 $("#lbClose").addEventListener("click", closeLb);
 $("#lbPrev").addEventListener("click", () => step(-1));
 $("#lbNext").addEventListener("click", () => step(1));
-lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "FIGURE") closeLb(); });
+let tx = 0;
+lb.addEventListener("touchstart", e => { tx = e.changedTouches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }, { passive: true });
 addEventListener("keydown", e => {
   if (!lb.hidden) {
     if (e.key === "Escape") closeLb();
@@ -293,7 +363,7 @@ addEventListener("keydown", e => {
   else if (e.key === "Escape") toggleMenu(false);
 });
 
-gRender("Todos");
+gSet({}, true);
 
 /* ============ Respaldo de la cámara (si no hay WebGL) ============ */
 (() => {

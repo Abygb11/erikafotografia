@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="preload" as="image" href="fotos/boda.jpeg">
+<link rel="preload" as="image" href="fotos/pareja-ventana.jpg">
 <link rel="stylesheet" href="styles.css?v=5">
-<link rel="stylesheet" href="extra.css?v=2">
+<link rel="stylesheet" href="extra.css?v=3">
 </head>
 <body>
 <a class="skip" href="#galeria">Saltar al contenido</a>
@@ -35,7 +35,7 @@
 <main>
   <!-- ENTRADA -->
   <section class="hero" id="inicio" aria-label="Erika Fotografía">
-    <div class="hero-photo" role="img" aria-label="Fotografía de boda por Erika" style="background-image:url('fotos/boda.jpeg')"></div>
+    <div class="hero-photo" role="img" aria-label="Fotografía de pareja por Erika" style="background-image:url('fotos/pareja-ventana.jpg')"></div>
     <div class="hero-shade"></div>
     <div class="hero-text">
       <p class="hero-name">Erika Fotografía</p>
@@ -56,7 +56,9 @@
       <h2>Momentos que merecen quedarse</h2>
       <p>Una mirada a las historias que he tenido el privilegio de fotografiar.</p>
     </div>
+    <div class="g-groups" id="gGroups" role="group" aria-label="Ver sesiones o eventos"></div>
     <div class="g-filters" id="gFilters" role="group" aria-label="Filtrar fotografías por categoría"></div>
+    <div class="g-sub" id="gSub" role="group" aria-label="Filtrar infantil"></div>
     <div class="g-grid" id="gGrid" aria-live="polite"></div>
   </section>
 
@@ -200,8 +202,8 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script src="script.js?v=6"></script>
-<script src="app.js?v=1"></script>
+<script src="script.js?v=7"></script>
+<script src="app.js?v=2"></script>
 <script type="module" src="camara3d.js?v=5"></script>
 </body>
 </html>
