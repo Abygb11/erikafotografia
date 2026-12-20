@@ -543,9 +543,7 @@ function init() {
     const r = stage.getBoundingClientRect();
     W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight); renderer.setSize(W, H, false);
     camera.aspect = W / H;
-    const tTop = textEl ? textEl.getBoundingClientRect().bottom - r.top + 6 : 0;
-    const bTop = Math.min(strip ? strip.getBoundingClientRect().top : r.bottom, uiEl ? uiEl.getBoundingClientRect().top : r.bottom) - r.top - 6;
-    const top = clamp(tTop, 0, H * 0.45), bottom = clamp(bTop, H * 0.55, H), hr = Math.max(140, bottom - top), cy = (top + bottom) / 2;
+    const top = H * 0.08, bottom = H * 0.92, hr = bottom - top, cy = H / 2;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     baseDist = Math.max(CONTENT_H * H / (hr * 2 * t), CONTENT_W / (2 * t * camera.aspect * 0.95));
     camera.setViewOffset(W, H, 0, H / 2 - cy, W, H);

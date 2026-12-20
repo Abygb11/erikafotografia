@@ -72,7 +72,7 @@ body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)
 .ph-note{display:none;flex-direction:column;align-items:center;gap:.8rem;max-width:15rem;text-align:center;font-size:.92rem;color:var(--deep);padding:1rem}
 .ph-empty{border:1px dashed var(--coffee)}
 .ph-empty .ph-note{display:flex}
-.phil-copy .lead-in{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.38;color:var(--ink)}
+.phil-copy .lead-in{font-family:var(--sans);font-size:1.08rem;line-height:1.65;color:var(--deep)}
 .phil-copy .btn-line{margin-top:1.2rem}
 @media (max-width:800px){.phil-grid{grid-template-columns:1fr}.phil-photo{max-height:28rem}.exp{grid-template-columns:1fr 1fr}.exp-item,.exp-item:nth-child(n){grid-column:span 1;min-height:11rem}.exp-item:nth-child(6){grid-column:span 2;min-height:8rem}}
 

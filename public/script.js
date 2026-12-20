@@ -21,7 +21,7 @@ const SITE = {
   },
   heroPhoto: { src: "fotos/boda.jpeg", label: "Boda", tones: ["#D9CABB", "#8B7665"] },
   // Sin src = se muestra un espacio reservado. Reemplazar por una foto de Erika trabajando.
-  aboutPhoto: { src: "", label: "Erika trabajando", tones: ["#F1EBE2", "#8B7665"] },
+  aboutPhoto: { src: "fotos/erika.jpeg", label: "Erika trabajando", tones: ["#F1EBE2", "#8B7665"] },
   categories: [
     { id: "embarazo", name: "Maternidad", form: "Maternidad", collection: "Memorias antes de conocerte", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
       desc: "Cada espera tiene una historia única. Conservá para siempre la belleza de uno de los momentos más especiales de tu vida.",
