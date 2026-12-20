@@ -201,7 +201,7 @@ addEventListener("resize", () => { if (gCols() !== gColsN) { clearTimeout(gTimer
 const G_FROM_PK = { embarazo: "maternidad", bebes: "infantil", parejas: "parejas", bodas: "bodas", familias: "familias", cumpleanos: "cumpleanos", retratos: "retratos", profesional: "retratos" };
 window.gGoto = id => {
   gSet({ group: "todo", cat: G_FROM_PK[id] || "todos", sub: "todos" }, true);
-  $("#galeria").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  window.navigateToRoute("galeria");
 };
 
 
@@ -227,6 +227,7 @@ renderFormTypes();
 const C = SITE.contact;
 function setLink(id, value, href, text) {
   const el = $(id);
+  if (!el) return;
   if (value) { el.href = href; el.textContent = text; el.classList.remove("placeholder"); }
   else { el.removeAttribute("href"); el.textContent = "[Pendiente de completar]"; el.classList.add("placeholder"); }
 }
@@ -236,8 +237,10 @@ setLink("#fbLink", C.facebook, C.facebookUrl, C.facebook);
 setLink("#phoneLink", C.phone, `tel:${C.phone.replace(/[^\d+]/g, "")}`, C.phone);
 setLink("#mailLink", C.email, `mailto:${C.email}`, C.email);
 const loc = $("#locText");
-loc.textContent = C.location || "[Pendiente de completar]";
-loc.classList.toggle("placeholder", !C.location);
+if (loc) {
+  loc.textContent = C.location || "[Pendiente de completar]";
+  loc.classList.toggle("placeholder", !C.location);
+}
 $("#igBtn").href = C.instagramUrl || "#";
 }
 renderContact();
@@ -275,6 +278,43 @@ function toggleMenu(open) {
 }
 burger.addEventListener("click", () => toggleMenu(burger.getAttribute("aria-expanded") !== "true"));
 menu.addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
+
+/* ============ Rutas limpias ============ */
+const ROUTES = {
+  inicio: "inicio",
+  galeria: "galeria",
+  paquetes: "paquetes",
+  personal: "filosofia",
+  camara: "camara",
+  contacto: "contacto"
+};
+function routeFromPath() {
+  return location.pathname.replace(/\/+$/, "").split("/").pop();
+}
+function goToRoute(route, { push = true, behavior = reduce ? "auto" : "smooth" } = {}) {
+  const section = document.getElementById(ROUTES[route]);
+  if (!section) return;
+  const path = `/${route}`;
+  if (push && location.pathname !== path) history.pushState({ route }, "", path);
+  toggleMenu(false);
+  section.scrollIntoView({ behavior });
+}
+window.navigateToRoute = route => goToRoute(route);
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[data-route]");
+  if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target) return;
+  e.preventDefault();
+  goToRoute(link.dataset.route);
+});
+addEventListener("popstate", () => {
+  const route = routeFromPath();
+  if (ROUTES[route]) goToRoute(route, { push: false, behavior: "auto" });
+  else scrollTo({ top: 0, behavior: "auto" });
+});
+const initialRoute = routeFromPath();
+if (ROUTES[initialRoute]) {
+  requestAnimationFrame(() => requestAnimationFrame(() => goToRoute(initialRoute, { push: false, behavior: "auto" })));
+}
 
 /* ============ Parallax sutil + barra ============ */
 const phil = $("#philPhoto");
@@ -335,7 +375,7 @@ function closeCat() {
 $("#cvClose").addEventListener("click", closeCat);
 $("#cvBook").addEventListener("click", () => {
   fType.value = current.form; updateWaBtn(); closeCat();
-  setTimeout(() => $("#contacto").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }), 400);
+  setTimeout(() => window.navigateToRoute("contacto"), 400);
 });
 
 /* ============ Visor ampliado ============ */

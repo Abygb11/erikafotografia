@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Sitio web estático para una fotógrafa profesional",
   "scripts": {
-    "dev": "npx serve public",
+    "dev": "npx serve -s public",
     "deploy": "npx wrangler pages deploy public --project-name=fotografa-web"
   }
 }

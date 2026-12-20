@@ -63,7 +63,7 @@
   }
 
   function select(id) { activeId = id; renderTabs(); renderPanel(); }
-  window.showPackages = id => { select(id); $("#paquetes").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+  window.showPackages = id => { select(id); window.navigateToRoute("paquetes"); };
 
   function setCtas() {
     const u = waUrl("Hola Erika, me gustaría recibir información sobre una sesión fotográfica.");
