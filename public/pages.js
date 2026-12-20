@@ -33,4 +33,8 @@
   stage.addEventListener("pointerdown", hide);
   stage.addEventListener("touchstart", hide, { passive: true });
   document.addEventListener("route", e => { if (e.detail === "camara") hint.classList.remove("gone"); });
+
+  /* Menú: cerrar al tocar fuera o con Escape */
+  document.addEventListener("click", e => { if (document.body.classList.contains("menu-open") && !e.target.closest("#menu,#burger")) toggleMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
 })();
