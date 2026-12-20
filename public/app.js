@@ -65,7 +65,7 @@
 
   function setCtas() {
     const u = waUrl("Hola Erika, me gustaría recibir información sobre una sesión fotográfica.");
-    $("#heroWa").href = u; $("#waFab").href = u;
+    if ($("#heroWa")) $("#heroWa").href = u;
   }
 
   $("#cvPk").addEventListener("click", () => { const id = current.id; closeCat(); setTimeout(() => showPackages(id), 350); });
