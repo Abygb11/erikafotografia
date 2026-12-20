@@ -149,9 +149,9 @@ G_CATS.forEach(c => { G_NAME[c.id] = c.name; });
 const gFil = $("#gFilters"), gGrid = $("#gGrid"), gGroupEl = $("#gGroups"), gSubEl = $("#gSub");
 const gSt = { group: "todo", cat: "todos", sub: "todos" };
 let gCur = [], gTimer = 0, gColsN = 0;
-const gInGroup = p => gSt.group === "todo" || p.g === gSt.group;
-const gCatList = () => G_CATS.filter(c => G_PHOTOS.filter(p => gInGroup(p) && p.c === c.id).length >= G_MIN);
-const gSubList = c => (c.subs || []).filter(([id]) => G_PHOTOS.some(p => gInGroup(p) && p.c === c.id && p.s === id));
+const gInGroup = () => true;
+const gCatList = () => G_CATS.filter(c => G_PHOTOS.filter(p => p.c === c.id).length >= G_MIN);
+const gSubList = c => (c.subs || []).filter(([id]) => G_PHOTOS.some(p => p.c === c.id && p.s === id));
 function gMk(label, pressed, fn) {
   const b = document.createElement("button");
   b.type = "button"; b.textContent = label; b.setAttribute("aria-pressed", pressed);
@@ -159,13 +159,13 @@ function gMk(label, pressed, fn) {
 }
 function gChips() {
   gGroupEl.innerHTML = ""; gFil.innerHTML = ""; gSubEl.innerHTML = "";
-  G_GROUPS.forEach(g => gGroupEl.appendChild(gMk(g.name, g.id === gSt.group, () => gSet({ group: g.id, cat: "todos", sub: "todos" }))));
+  gGroupEl.hidden = true;
   gFil.appendChild(gMk("Todos", gSt.cat === "todos", () => gSet({ cat: "todos", sub: "todos" })));
   gCatList().forEach(c => gFil.appendChild(gMk(c.name, gSt.cat === c.id, () => gSet({ cat: c.id, sub: "todos" }))));
   const cur = G_CATS.find(c => c.id === gSt.cat), subs = cur ? gSubList(cur) : [];
   gSubEl.classList.toggle("on", subs.length > 1);
   if (subs.length > 1) {
-    gSubEl.appendChild(gMk("Todos", gSt.sub === "todos", () => gSet({ sub: "todos" })));
+    if (gSt.cat !== "infantil") gSubEl.appendChild(gMk("Todos", gSt.sub === "todos", () => gSet({ sub: "todos" })));
     subs.forEach(([id, n]) => gSubEl.appendChild(gMk(n, gSt.sub === id, () => gSet({ sub: id }))));
   }
 }
@@ -294,6 +294,7 @@ function routeFromPath() {
 function goToRoute(route, { push = true, behavior = reduce ? "auto" : "smooth" } = {}) {
   const section = document.getElementById(ROUTES[route]);
   if (!section) return;
+  document.querySelectorAll("main > section").forEach(item => { item.hidden = item !== section; });
   const path = `/${route}`;
   if (push && location.pathname !== path) history.pushState({ route }, "", path);
   toggleMenu(false);
@@ -311,7 +312,7 @@ addEventListener("popstate", () => {
   if (ROUTES[route]) goToRoute(route, { push: false, behavior: "auto" });
   else scrollTo({ top: 0, behavior: "auto" });
 });
-const initialRoute = routeFromPath();
+const initialRoute = ROUTES[routeFromPath()] ? routeFromPath() : "inicio";
 if (ROUTES[initialRoute]) {
   requestAnimationFrame(() => requestAnimationFrame(() => goToRoute(initialRoute, { push: false, behavior: "auto" })));
 }

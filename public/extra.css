@@ -83,7 +83,7 @@ body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)
 /* WhatsApp flotante */
 
 /* Mi trabajo: galería editorial */
-.gallery-sec{background:#F8F5F0;padding-inline:clamp(1.2rem,5vw,4.5rem)}
+.gallery-sec{background:#F8F5F0;padding-inline:clamp(1rem,4vw,3.5rem)}
 .g-head{max-width:56rem;margin:0 auto 2.2rem;text-align:center}
 .g-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);color:#49382F}
 .g-head p:last-child{color:#8B7465;font-size:1.05rem;margin-top:.8rem}
@@ -100,7 +100,7 @@ body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)
 .g-sub.on{max-height:6rem;opacity:1;margin-bottom:1rem}
 .g-sub button{font-size:.84rem;padding:.35rem .8rem;min-height:36px;color:#A8978B}
 .g-sub button[aria-pressed=true]{color:#49382F;border-color:#8B7465}
-.g-grid{display:flex;align-items:flex-start;gap:clamp(.8rem,1.6vw,1.5rem);max-width:78rem;min-height:30vh;margin:clamp(1.2rem,3vw,2.2rem) auto 0;transition:opacity .3s ease,transform .3s ease}
+.g-grid{display:flex;width:100%;align-items:flex-start;gap:clamp(.8rem,1.6vw,1.5rem);max-width:78rem;min-height:30vh;margin:clamp(1.2rem,3vw,2.2rem) auto 0;transition:opacity .3s ease,transform .3s ease}
 .g-grid.swap{opacity:0;transform:translateY(8px)}
 .g-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:clamp(.8rem,1.6vw,1.5rem)}
 .g-item{position:relative;display:block;width:100%;padding:0;border:0;background:#E5D5C7;border-radius:6px;overflow:hidden;cursor:zoom-in;animation:gIn .8s var(--ease) both;animation-delay:var(--d,0ms)}
@@ -111,7 +111,7 @@ body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)
 @media (hover:none){.g-tag{display:none}}
 .g-item:focus-visible{outline:2px solid #8B7465;outline-offset:3px}
 @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (max-width:700px){.gallery-sec{padding-inline:.9rem}.g-groups{margin-bottom:.4rem}.g-filters,.g-sub{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-.9rem;padding-inline:.9rem;-webkit-overflow-scrolling:touch}.g-filters{margin-bottom:.4rem}.g-filters::-webkit-scrollbar,.g-sub::-webkit-scrollbar{display:none}.g-filters button,.g-sub button{flex:none}.g-grid{gap:.55rem}.g-col{gap:.55rem}.g-item{border-radius:5px}}
+@media (max-width:700px){.gallery-sec{padding-inline:1rem}.g-groups{margin-bottom:.4rem}.g-filters,.g-sub{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-inline:-1rem;padding-inline:1rem;-webkit-overflow-scrolling:touch}.g-filters{margin-bottom:.4rem}.g-filters::-webkit-scrollbar,.g-sub::-webkit-scrollbar{display:none}.g-filters button,.g-sub button{flex:none}.g-grid{gap:.65rem}.g-col{gap:.65rem}.g-item{border-radius:5px}}
 @media (prefers-reduced-motion:reduce){.g-item{animation:none}.g-grid,.g-sub{transition:none}.g-item img{transition:none}}
 
 /* Visor ampliado */
