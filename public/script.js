@@ -105,7 +105,6 @@ $("#year").textContent = new Date().getFullYear();
 
 // Galería editorial: Sesiones y Eventos. Para agregar fotos nuevas añade una línea a G_PHOTOS
 // (g = grupo, c = categoría, s = subcategoría de Infantil). Las categorías sin fotos no se muestran.
-const G_GROUPS = [{ id: "todo", name: "Portafolio" }, { id: "sesiones", name: "Sesiones" }, { id: "eventos", name: "Eventos" }];
 const G_CATS = [
   { id: "retratos", name: "Retratos", groups: ["sesiones"] },
   { id: "parejas", name: "Parejas", groups: ["sesiones"] },
@@ -146,10 +145,9 @@ const G_PHOTOS = [
 ];
 const G_NAME = { recien: "Recién nacidos", bebes: "Bebés", ninos: "Niños" };
 G_CATS.forEach(c => { G_NAME[c.id] = c.name; });
-const gFil = $("#gFilters"), gGrid = $("#gGrid"), gGroupEl = $("#gGroups"), gSubEl = $("#gSub");
-const gSt = { group: "todo", cat: "todos", sub: "todos" };
+const gFil = $("#gFilters"), gGrid = $("#gGrid"), gSubEl = $("#gSub");
+const gSt = { cat: "todos", sub: "todos" };
 let gCur = [], gTimer = 0, gColsN = 0;
-const gInGroup = () => true;
 const gCatList = () => G_CATS.filter(c => G_PHOTOS.filter(p => p.c === c.id).length >= G_MIN);
 const gSubList = c => (c.subs || []).filter(([id]) => G_PHOTOS.some(p => p.c === c.id && p.s === id));
 function gMk(label, pressed, fn) {
@@ -158,14 +156,11 @@ function gMk(label, pressed, fn) {
   b.addEventListener("click", fn); return b;
 }
 function gChips() {
-  gGroupEl.innerHTML = ""; gFil.innerHTML = ""; gSubEl.innerHTML = "";
-  gGroupEl.hidden = true;
-  gFil.appendChild(gMk("Todos", gSt.cat === "todos", () => gSet({ cat: "todos", sub: "todos" })));
+  gFil.innerHTML = ""; gSubEl.innerHTML = "";
   gCatList().forEach(c => gFil.appendChild(gMk(c.name, gSt.cat === c.id, () => gSet({ cat: c.id, sub: "todos" }))));
   const cur = G_CATS.find(c => c.id === gSt.cat), subs = cur ? gSubList(cur) : [];
   gSubEl.classList.toggle("on", subs.length > 1);
   if (subs.length > 1) {
-    if (gSt.cat !== "infantil") gSubEl.appendChild(gMk("Todos", gSt.sub === "todos", () => gSet({ sub: "todos" })));
     subs.forEach(([id, n]) => gSubEl.appendChild(gMk(n, gSt.sub === id, () => gSet({ sub: id }))));
   }
 }
@@ -191,7 +186,7 @@ function gSet(patch, instant) {
   gGrid.classList.add("swap");
   clearTimeout(gTimer);
   gTimer = setTimeout(() => {
-    gCur = G_PHOTOS.filter(p => gInGroup(p) && (gSt.cat === "todos" || p.c === gSt.cat) && (gSt.sub === "todos" || p.s === gSt.sub));
+    gCur = G_PHOTOS.filter(p => (gSt.cat === "todos" || p.c === gSt.cat) && (gSt.sub === "todos" || p.s === gSt.sub));
     gLayout();
     requestAnimationFrame(() => requestAnimationFrame(() => gGrid.classList.remove("swap")));
   }, reduce || instant ? 0 : 280);
@@ -200,7 +195,7 @@ addEventListener("resize", () => { if (gCols() !== gColsN) { clearTimeout(gTimer
 // Ir a la galería con un filtro (lo usa "Ver galería" en Paquetes)
 const G_FROM_PK = { embarazo: "maternidad", bebes: "infantil", parejas: "parejas", bodas: "bodas", familias: "familias", cumpleanos: "cumpleanos", retratos: "retratos", profesional: "retratos" };
 window.gGoto = id => {
-  gSet({ group: "todo", cat: G_FROM_PK[id] || "todos", sub: "todos" }, true);
+  gSet({ cat: G_FROM_PK[id] || "todos", sub: "todos" }, true);
   window.navigateToRoute("galeria");
 };
 

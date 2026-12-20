@@ -88,6 +88,7 @@ body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)
 .g-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);color:#49382F}
 .g-head p:last-child{color:#8B7465;font-size:1.05rem;margin-top:.8rem}
 .g-head .eyebrow{color:#8B7465}
+.g-head .portfolio-label{font-family:var(--serif);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:500;letter-spacing:.02em;color:#49382F;margin:0 0 .65rem}
 .g-groups{display:flex;justify-content:center;gap:clamp(1.4rem,4vw,2.6rem);margin:0 auto 1.1rem}
 .g-groups button{font:inherit;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:#A8978B;padding:.5rem .1rem;min-height:44px;cursor:pointer;transition:color .35s,border-color .35s}
 .g-groups button:hover{color:#49382F}
