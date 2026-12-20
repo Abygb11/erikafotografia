@@ -7,7 +7,7 @@
       const list = G_PHOTOS.filter(p => p.c === c.id), ph = list[0];
       const b = document.createElement("button");
       b.type = "button"; b.className = "cat-card";
-      b.innerHTML = `<img src="${ph.src}" alt="" loading="lazy" decoding="async"><span>${c.name}</span><small>${list.length} ${list.length === 1 ? "foto" : "fotos"}</small>`;
+      b.innerHTML = `<img src="${ph.src}" alt="" loading="lazy" decoding="async"><span>${c.name}</span>`;
       b.addEventListener("click", () => { gSet({ cat: c.id, sub: "todos" }, true); showGrid(); scrollTo(0, 0); });
       cards.appendChild(b);
     });

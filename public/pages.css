@@ -23,7 +23,6 @@ body[data-page="personal"] .menu a[data-route="personal"]::after{transform:scale
 .cat-card:hover img{transform:scale(1.06)}
 .cat-card span,.cat-card small{position:absolute;left:1rem;z-index:1}
 .cat-card span{bottom:1.8rem;font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.8rem)}
-.cat-card small{bottom:.8rem;font-size:.8rem;opacity:.85}
 @media (max-width:900px){.cat-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}}
 .g-view{max-width:76rem;margin:0 auto}
 .g-back{background:none;border:0;font:500 .95rem var(--sans);color:#49382F;cursor:pointer;padding:.4rem 0;margin-bottom:.6rem}
