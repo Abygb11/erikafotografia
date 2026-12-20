@@ -25,6 +25,7 @@ const SITE = {
   categories: [
     { id: "embarazo", name: "Maternidad", form: "Maternidad", collection: "Memorias antes de conocerte", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
       desc: "Cada espera tiene una historia única. Conservá para siempre la belleza de uno de los momentos más especiales de tu vida.",
+      packageCover: { src: "fotos/embarazo2.jpeg", label: "Sesión de maternidad en blanco y negro" },
       photos: [{ label: "La espera más bonita", ratio: "4/5", src: "fotos/embarazo.jpeg" }],
       extras: ["Fondo digital: ₡5.000 adicionales.", "Vestuario extra de stock o telas: ₡5.000.", "Cada persona extra: ₡2.000."],
       conditions: ["Las fotografías se entregan entre 3 y 4 días después de la sesión.", "El pago es adelantado."],
@@ -41,14 +42,14 @@ const SITE = {
       ], packages: [] },
     { id: "parejas", name: "Parejas", form: "Parejas", collection: "Historias de dos", ratio: "1/1", tones: ["#D9CABB", "#493C34"],
       desc: "Cómplices, cercanos, naturales y sin posar.",
-      photos: [{ label: "Una historia de dos", ratio: "1/1", src: "fotos/pareja.jpeg" }], packages: [] },
+      photos: [{ label: "Una historia de dos", ratio: "3/4", src: "fotos/pareja.jpeg" }], packages: [] },
     { id: "bodas", name: "Bodas", form: "Bodas", collection: "Un día, una historia para siempre", ratio: "3/4", tones: ["#FAF8F4", "#8B7665"],
       desc: "El día en que todo se dice sin palabras.",
       photos: [{ label: "Un día para recordar", ratio: "3/4", src: "fotos/boda.jpeg" }], packages: [] },
     { id: "familias", name: "Familias", form: "Familias", collection: "Donde comienza todo", ratio: "1/1", tones: ["#FAF8F4", "#D9CABB"],
       desc: "Conexión, cariño y el ruido bonito de estar juntos.",
       photos: [
-        { label: "Una familia reunida", ratio: "1/1", src: "fotos/familiar.jpeg" },
+        { label: "Una familia reunida", ratio: "3/4", src: "fotos/familiar.jpeg" },
         { label: "Un legado compartido", ratio: "4/3", src: "fotos/unicas.jpeg" }
       ], packages: [] },
     { id: "cumpleanos", name: "Cumpleaños", form: "Cumpleaños", collection: "", ratio: "3/4", tones: ["#8B7665", "#F1EBE2"],
@@ -62,7 +63,7 @@ const SITE = {
       ], packages: [] },
     { id: "profesional", name: "Fotografía profesional", form: "Fotografía profesional", collection: "", ratio: "3/2", tones: ["#F1EBE2", "#493C34"],
       desc: "Perfiles personales, fotografía corporativa y retratos para uso profesional.",
-      photos: [{ label: "Retrato profesional", ratio: "3/2", src: "fotos/profesional.jpeg" }], packages: [] },
+      photos: [{ label: "Retrato profesional", ratio: "3/4", src: "fotos/profesional.jpeg" }], packages: [] },
     { id: "exteriores", name: "Sesiones al aire libre", form: "Sesiones al aire libre", collection: "", ratio: "4/5", tones: ["#D9CABB", "#8B7665"],
       desc: "Naturaleza, luz natural y espacios abiertos para moverse con libertad.",
       photos: [{ label: "Pasos entre la naturaleza", ratio: "4/5", src: "fotos/alairelibre.jpeg" }], packages: [] }

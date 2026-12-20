@@ -25,7 +25,8 @@
     const c = SITE.categories.find(x => x.id === activeId) || SITE.categories[0];
     if (!c) { panel.innerHTML = ""; return; }
     const pk = (c.packages || []).filter(p => p.active !== false);
-    const cover = photoSrc(c.photos[0], c.ratio, c.tones, 5);
+    const coverPhoto = c.packageCover || c.photos[0];
+    const cover = coverPhoto.src || photoSrc(coverPhoto, c.ratio, c.tones, 5);
     const wa = `<a class="btn-solid" href="${waUrl(catMsg(c))}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`;
     const cards = pk.map(p => `
       <article class="pk-card">
@@ -42,7 +43,7 @@
       </div>` : "";
     panel.innerHTML = `
       <div class="pk-head">
-        <div class="pk-photo"><img src="${cover}" alt="${esc(c.photos[0].label)}: ${esc(c.name)}" loading="lazy" decoding="async"></div>
+        <div class="pk-photo"><img src="${cover}" alt="${esc(coverPhoto.label || c.photos[0].label)}: ${esc(c.name)}" loading="lazy" decoding="async"></div>
         <div class="pk-intro">
           <p class="eyebrow">${esc(c.name)}</p>
           <h3>${esc(c.collection || c.name)}</h3>
