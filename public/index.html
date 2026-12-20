@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="image" href="fotos/boda.jpeg">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <link rel="stylesheet" href="extra.css?v=3">
 </head>
 <body>
@@ -155,7 +155,8 @@
           <input id="fName" type="text" autocomplete="name" required>
         </label>
         <label>Correo o teléfono
-          <input id="fContact" type="text" autocomplete="email" placeholder="Opcional, para otro medio de contacto">
+          <input id="fContact" type="text" autocomplete="email" aria-describedby="fContactHelp" aria-required="false" placeholder="Ej. nombre@correo.com o 8888-8888">
+          <small class="form-help" id="fContactHelp">Opcional; puedes dejar este campo vacío.</small>
         </label>
         <label>Fecha aproximada
           <input id="fDate" type="text" placeholder="Ej. marzo, o el 14 de junio">
