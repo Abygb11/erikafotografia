@@ -1,12 +1,14 @@
 /* =====================================================
    CONTENIDO EDITABLE
-   Todo lo que ella necesita cambiar está en este bloque.
+   Para cambiar textos, precios o fotos edita este bloque.
    - Las fotos de cada categoría están en public/fotos.
+   - "packages" vacío = la colección muestra una invitación a consultar.
    ===================================================== */
 const SITE = {
   name: "Erika Bonilla",
-  about1: "Cada etapa de la vida tiene una historia que merece ser recordada. A través de la fotografía, guardo esos detalles y emociones para que puedas volver a ellos una y otra vez.",
+  about1: "Soy Erika Bonilla, fotógrafa apasionada por capturar momentos auténticos y transformarlos en recuerdos que puedan conservarse para siempre. Me encanta contar historias a través de mi cámara y encontrar la belleza en cada instante.",
   about2: "Desde los primeros días de un bebé hasta una celebración familiar, cada sesión busca retratar a las personas y los momentos tal como son.",
+  about3: "Me gusta que cada sesión se sienta tranquila y cercana, para que cada persona pueda ser ella misma frente a la cámara. Para mí, conservar un recuerdo es poder volver a un instante, a una emoción y a quienes amas.",
   contact: {
     whatsapp: "50683530342",
     instagram: "erikabonilla_fotografia",
@@ -18,45 +20,52 @@ const SITE = {
     location: ""    // ej. "San José, Costa Rica"
   },
   heroPhoto: { src: "fotos/boda.jpeg", label: "Boda", tones: ["#D9CABB", "#8B7665"] },
-  aboutPhoto: { src: "fotos/retrato.jpeg", label: "Retrato fotográfico", tones: ["#F1EBE2", "#8B7665"] },
-  // "ratio" controla la proporción de cada foto: ancho/alto
+  // Sin src = se muestra un espacio reservado. Reemplazar por una foto de Erika trabajando.
+  aboutPhoto: { src: "", label: "Erika trabajando", tones: ["#F1EBE2", "#8B7665"] },
   categories: [
-    { id: "bebes", name: "Bebés y recién nacidos", form: "Bebés", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
+    { id: "embarazo", name: "Maternidad", form: "Maternidad", collection: "Memorias antes de conocerte", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
+      desc: "Cada espera tiene una historia única. Conservá para siempre la belleza de uno de los momentos más especiales de tu vida.",
+      photos: [{ label: "La espera más bonita", ratio: "4/5", src: "fotos/embarazo.jpeg" }],
+      extras: ["Fondo digital: ₡5.000 adicionales.", "Vestuario extra de stock o telas: ₡5.000.", "Cada persona extra: ₡2.000."],
+      conditions: ["Las fotografías se entregan entre 3 y 4 días después de la sesión.", "El pago es adelantado."],
+      packages: [
+        { id: "m1", name: "Paquete #1", price: 20000, photosText: "10 fotografías digitales", wardrobesText: "1 vestuario (stock o personal)", peopleText: "2 personas" },
+        { id: "m2", name: "Paquete #2", price: 25000, photosText: "15 fotografías digitales", wardrobesText: "2 vestuarios (stock o personal)", peopleText: "3 personas" },
+        { id: "m3", name: "Paquete #3", price: 35000, photosText: "15 fotografías digitales", wardrobesText: "3 vestuarios (stock o personal)", peopleText: "4 personas o 1 mascota" }
+      ] },
+    { id: "bebes", name: "Bebés y recién nacidos", form: "Bebés", collection: "Pequeños momentos, recuerdos eternos", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
       desc: "Los primeros días, tan pequeños y tan para siempre.",
       photos: [
         { label: "Un sueño recién llegado", ratio: "4/5", src: "fotos/bebe.jpeg" },
         { label: "Hermanos para siempre", ratio: "3/4", src: "fotos/bebe2.jpeg" }
-      ] },
-    { id: "bodas", name: "Bodas", form: "Bodas", ratio: "3/4", tones: ["#FAF8F4", "#8B7665"],
+      ], packages: [] },
+    { id: "parejas", name: "Parejas", form: "Parejas", collection: "Historias de dos", ratio: "1/1", tones: ["#D9CABB", "#493C34"],
+      desc: "Cómplices, cercanos, naturales y sin posar.",
+      photos: [{ label: "Una historia de dos", ratio: "1/1", src: "fotos/pareja.jpeg" }], packages: [] },
+    { id: "bodas", name: "Bodas", form: "Bodas", collection: "Un día, una historia para siempre", ratio: "3/4", tones: ["#FAF8F4", "#8B7665"],
       desc: "El día en que todo se dice sin palabras.",
-      photos: [{ label: "Un día para recordar", ratio: "3/4", src: "fotos/boda.jpeg" }] },
-    { id: "parejas", name: "Parejas", form: "Parejas", ratio: "1/1", tones: ["#D9CABB", "#493C34"],
-      desc: "Cómplices, cercanos, sin posar.",
-      photos: [{ label: "Una historia de dos", ratio: "1/1", src: "fotos/pareja.jpeg" }] },
-    { id: "retratos", name: "Retratos", form: "Retratos", ratio: "4/5", tones: ["#8B7665", "#24211F"],
-      desc: "Tu personalidad, tal como eres.",
-      photos: [{ label: "Un retrato con carácter", ratio: "4/5", src: "fotos/retrato.jpeg" }] },
-    { id: "profesional", name: "Fotografía profesional", form: "Fotografía profesional", ratio: "3/2", tones: ["#F1EBE2", "#493C34"],
-      desc: "Una imagen que habla bien de ti y de tu trabajo.",
-      photos: [{ label: "Retrato profesional", ratio: "3/2", src: "fotos/profesional.jpeg" }] },
-    { id: "exteriores", name: "Sesiones al aire libre", form: "Sesiones al aire libre", ratio: "4/5", tones: ["#D9CABB", "#8B7665"],
-      desc: "Luz natural y espacio para moverse.",
-      photos: [{ label: "Pasos entre la naturaleza", ratio: "4/5", src: "fotos/alairelibre.jpeg" }] },
-    { id: "familias", name: "Familias", form: "Familias", ratio: "1/1", tones: ["#FAF8F4", "#D9CABB"],
-      desc: "El ruido bonito de estar juntos.",
-      photos: [{ label: "Una familia reunida", ratio: "1/1", src: "fotos/familiar.jpeg" }] },
-    { id: "cumpleanos", name: "Cumpleaños y celebraciones", form: "Cumpleaños", ratio: "3/4", tones: ["#8B7665", "#F1EBE2"],
-      desc: "Velas, risas y un año más.",
-      photos: [{ label: "Un día de celebración", ratio: "3/4", src: "fotos/cumpleanos.jpeg" }] },
-    { id: "embarazo", name: "Embarazo y maternidad", form: "Embarazo", ratio: "4/5", tones: ["#F1EBE2", "#D9CABB"],
-      desc: "Una etapa única antes de conocer a quien ya amas.",
-      photos: [{ label: "La espera más bonita", ratio: "4/5", src: "fotos/embarazo.jpeg" }] },
-    { id: "individuales", name: "Sesiones individuales", form: "Sesión individual", ratio: "4/5", tones: ["#D9CABB", "#493C34"],
-      desc: "Un retrato para celebrar quién eres.",
-      photos: [{ label: "Una sesión para ti", ratio: "4/5", src: "fotos/individuales.jpeg" }] },
-    { id: "unicas", name: "Historias únicas", form: "Historias únicas", ratio: "4/3", tones: ["#24211F", "#8B7665"],
-      desc: "Historias y generaciones que merecen permanecer.",
-      photos: [{ label: "Un legado compartido", ratio: "4/3", src: "fotos/unicas.jpeg" }] }
+      photos: [{ label: "Un día para recordar", ratio: "3/4", src: "fotos/boda.jpeg" }], packages: [] },
+    { id: "familias", name: "Familias", form: "Familias", collection: "Donde comienza todo", ratio: "1/1", tones: ["#FAF8F4", "#D9CABB"],
+      desc: "Conexión, cariño y el ruido bonito de estar juntos.",
+      photos: [
+        { label: "Una familia reunida", ratio: "1/1", src: "fotos/familiar.jpeg" },
+        { label: "Un legado compartido", ratio: "4/3", src: "fotos/unicas.jpeg" }
+      ], packages: [] },
+    { id: "cumpleanos", name: "Cumpleaños", form: "Cumpleaños", collection: "", ratio: "3/4", tones: ["#8B7665", "#F1EBE2"],
+      desc: "Velas, risas y un año más, celebrado con alegría y elegancia.",
+      photos: [{ label: "Un día de celebración", ratio: "3/4", src: "fotos/cumpleanos.jpeg" }], packages: [] },
+    { id: "retratos", name: "Retratos individuales", form: "Retratos individuales", collection: "", ratio: "4/5", tones: ["#8B7665", "#24211F"],
+      desc: "Retratos personales y sesiones de estilo editorial: tu personalidad, tal como eres.",
+      photos: [
+        { label: "Un retrato con carácter", ratio: "4/5", src: "fotos/retrato.jpeg" },
+        { label: "Una sesión para ti", ratio: "4/5", src: "fotos/individuales.jpeg" }
+      ], packages: [] },
+    { id: "profesional", name: "Fotografía profesional", form: "Fotografía profesional", collection: "", ratio: "3/2", tones: ["#F1EBE2", "#493C34"],
+      desc: "Perfiles personales, fotografía corporativa y retratos para uso profesional.",
+      photos: [{ label: "Retrato profesional", ratio: "3/2", src: "fotos/profesional.jpeg" }], packages: [] },
+    { id: "exteriores", name: "Sesiones al aire libre", form: "Sesiones al aire libre", collection: "", ratio: "4/5", tones: ["#D9CABB", "#8B7665"],
+      desc: "Naturaleza, luz natural y espacios abiertos para moverse con libertad.",
+      photos: [{ label: "Pasos entre la naturaleza", ratio: "4/5", src: "fotos/alairelibre.jpeg" }], packages: [] }
   ],
   experiences: [
     ["Los primeros días de un bebé", "Silencio, ternura y manos pequeñas."],
@@ -88,12 +97,19 @@ function sample(label, ratio, tones, seed = 1) {
 const photoSrc = (p, ratio, tones, seed) => p.src || sample(p.label, ratio, tones, seed);
 
 /* ============ Contenido en la página ============ */
-document.querySelectorAll('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site]; });
+function renderAbout() {
+  document.querySelectorAll('[data-site]').forEach(el => { el.textContent = SITE[el.dataset.site] || ""; });
+  const ph = $("#philPhoto");
+  ph.classList.toggle("ph-empty", !SITE.aboutPhoto.src);
+  ph.style.backgroundImage = SITE.aboutPhoto.src ? `url("${SITE.aboutPhoto.src}")` : "none";
+}
+renderAbout();
 $("#year").textContent = new Date().getFullYear();
-$("#philPhoto").style.backgroundImage = `url("${photoSrc(SITE.aboutPhoto, "4/5", SITE.aboutPhoto.tones, 3)}")`;
 
 // Categorías
 const catsEl = $("#cats");
+function renderCats() {
+catsEl.innerHTML = "";
 SITE.categories.forEach((c, i) => {
   const b = document.createElement("button");
   b.className = "cat";
@@ -102,6 +118,8 @@ SITE.categories.forEach((c, i) => {
   b.addEventListener("click", e => openCat(c, e));
   catsEl.appendChild(b);
 });
+}
+renderCats();
 
 // Experiencias
 const expEl = $("#exp");
@@ -114,22 +132,31 @@ SITE.experiences.forEach(([t, d]) => {
 
 // Formulario: tipos de sesión
 const fType = $("#fType");
-[...SITE.categories.map(c => c.form), "Otro"].forEach(t => fType.add(new Option(t, t)));
+function renderFormTypes() {
+  const v = fType.value; fType.innerHTML = "";
+  [...SITE.categories.map(c => c.form || c.name), "Otro"].forEach(t => fType.add(new Option(t, t)));
+  if (v) fType.value = v;
+}
+renderFormTypes();
 
 // Datos de contacto (si están vacíos se muestra un marcador)
 const C = SITE.contact;
 function setLink(id, value, href, text) {
   const el = $(id);
-  if (value) { el.href = href; el.textContent = text; }
+  if (value) { el.href = href; el.textContent = text; el.classList.remove("placeholder"); }
   else { el.removeAttribute("href"); el.textContent = "[Pendiente de completar]"; el.classList.add("placeholder"); }
 }
+function renderContact() {
 setLink("#igLink", C.instagram, C.instagramUrl, "@" + C.instagram);
 setLink("#fbLink", C.facebook, C.facebookUrl, C.facebook);
 setLink("#phoneLink", C.phone, `tel:${C.phone.replace(/[^\d+]/g, "")}`, C.phone);
 setLink("#mailLink", C.email, `mailto:${C.email}`, C.email);
 const loc = $("#locText");
 loc.textContent = C.location || "[Pendiente de completar]";
-if (!C.location) loc.classList.add("placeholder");
+loc.classList.toggle("placeholder", !C.location);
+$("#igBtn").href = C.instagramUrl || "#";
+}
+renderContact();
 
 function waUrl(text) {
   return `https://wa.me/${C.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
@@ -193,6 +220,7 @@ let current = null, lastFocus = null, items = [], idx = 0;
 function openCat(c, e) {
   current = c; lastFocus = document.activeElement;
   $("#cvTitle").textContent = c.name;
+  $("#cvColl").textContent = c.collection || "";
   $("#cvDesc").textContent = c.desc;
   masonry.innerHTML = "";
   items = c.photos.map((photo, i) => ({
@@ -260,3 +288,4 @@ addEventListener("keydown", e => {
     shot.addEventListener("click", () => { imgs[n].classList.remove("on"); n = (n + 1) % imgs.length; imgs[n].classList.add("on"); });
   }, 600));
 })();
+

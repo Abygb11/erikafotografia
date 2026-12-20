@@ -1,0 +1,86 @@
+/* Mejoras 2026: hero editorial, paquetes, sobre Erika, WhatsApp. Se carga después de styles.css */
+:root{--blush:#D8C2BD}
+.eyebrow{font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--coffee);margin-bottom:.9rem}
+.btn-line{display:inline-block;background:none;border:1px solid var(--ink);color:var(--ink);padding:.9rem 1.8rem;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .4s,color .4s,transform .3s var(--ease)}
+.btn-line:hover{background:var(--ink);color:var(--ivory)}.btn-line:active{transform:scale(.98)}
+.btn-solid,.btn-line,.btn-ghost{min-height:48px}
+
+/* Nav sobre la foto */
+body:not(.menu-open) .nav:not(.solid){color:var(--white)}
+body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)}
+
+/* Hero */
+.hero-text{padding-bottom:clamp(5.5rem,13vh,8.5rem)}
+.hero-text h1{text-wrap:balance}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn-light{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn-light:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.hero .btn-ghost{display:inline-flex;align-items:center}
+.hero .btn-solid{display:inline-flex;align-items:center}
+@media (max-width:600px){.hero-cta>*{flex:1 1 100%;justify-content:center;text-align:center}.scroll-cue{display:none}}
+
+/* Portafolio */
+.sec-head h2{text-wrap:balance}
+.cat-img{box-shadow:0 1px 0 rgba(73,60,52,.08)}
+.cv-head .eyebrow{margin-bottom:.6rem}
+.cv-end{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+@media (max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat:nth-child(3n){text-align:left}.masonry{columns:2}}
+@media (max-width:480px){.cat h3{font-size:1.3rem}.cat p{font-size:.92rem}.masonry{column-gap:.7rem}.m-item{margin-bottom:.7rem}}
+
+/* Paquetes */
+.pk-sec{background:var(--cream);padding:clamp(4.5rem,10vw,8rem) clamp(1.2rem,4vw,3.5rem)}
+.pk-sec>*{max-width:76rem;margin-inline:auto}
+.pk-sec .sec-head{margin-bottom:2.2rem}
+.pk-tabs{display:flex;flex-wrap:wrap;gap:.5rem .4rem;border-bottom:1px solid var(--beige);padding-bottom:1rem}
+.pk-tabs button{font:inherit;font-size:.98rem;background:none;border:1px solid transparent;color:var(--deep);padding:.55rem 1rem;min-height:44px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.pk-tabs button:hover{border-color:var(--beige)}
+.pk-tabs button[aria-selected=true]{background:var(--ink);color:var(--ivory)}
+@media (max-width:700px){.pk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * clamp(1.2rem,4vw,3.5rem));padding-inline:clamp(1.2rem,4vw,3.5rem)}.pk-tabs::-webkit-scrollbar{display:none}.pk-tabs button{flex:none}}
+.pk-panel{padding-top:clamp(1.8rem,4vw,3rem)}
+.pk-panel.fade{animation:pkin .7s var(--ease)}
+@keyframes pkin{from{opacity:0;transform:translateY(12px)}}
+.pk-head{display:grid;grid-template-columns:5fr 7fr;gap:clamp(1.4rem,5vw,4.5rem);align-items:center}
+.pk-photo{aspect-ratio:4/5;max-height:34rem;overflow:hidden;background:var(--beige)}
+.pk-photo img{width:100%;height:100%;object-fit:cover}
+.pk-intro h3{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin-bottom:1rem;text-wrap:balance}
+.pk-intro>p:not(.eyebrow){font-family:var(--serif);font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.35;color:var(--deep);max-width:34rem}
+.pk-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+@media (max-width:700px){.pk-head{grid-template-columns:1fr}.pk-photo{aspect-ratio:4/3;max-height:none}.pk-actions>*{flex:1 1 100%;text-align:center}}
+.pk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:clamp(.9rem,2vw,1.4rem);margin-top:clamp(2rem,5vw,3.5rem)}
+.pk-card{background:var(--white);padding:1.7rem 1.5rem;display:flex;flex-direction:column;border-top:3px solid var(--blush);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pk-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(73,60,52,.45)}
+.pk-card h4{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1}
+.pk-price{font-family:var(--serif);font-size:2.6rem;line-height:1;margin:.9rem 0 1.2rem;color:var(--ink)}
+.pk-price small{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coffee);margin-bottom:.35rem}
+.pk-list,.pk-notes ul,.pk-small{list-style:none}
+.pk-list li,.pk-notes li{position:relative;padding:.5rem 0 .5rem 1.25rem;border-top:1px solid var(--cream)}
+.pk-list li::before,.pk-notes li::before{content:"";position:absolute;left:0;top:1.05rem;width:6px;height:6px;border-radius:50%;background:var(--blush)}
+.pk-small{margin-top:.8rem;font-size:.92rem;color:var(--deep)}
+.pk-card .btn-solid{margin-top:auto;text-align:center}
+.pk-list{margin-bottom:1.4rem}
+.pk-reserved{margin-top:clamp(2rem,5vw,3.5rem);padding:clamp(1.6rem,4vw,2.6rem);background:var(--ivory);border-left:3px solid var(--blush)}
+.pk-reserved h4{font-family:var(--serif);font-weight:500;font-size:1.7rem;margin-bottom:.5rem}
+.pk-reserved p{color:var(--deep);max-width:36rem}
+.pk-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:clamp(1.2rem,4vw,3rem);margin-top:clamp(2rem,5vw,3.5rem);padding:clamp(1.4rem,3vw,2.2rem);background:var(--ivory)}
+.pk-notes h4{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:.6rem}
+
+/* Cámara: ahora es un elemento secundario */
+.cam-text h2{font-size:clamp(1.9rem,4.2vw,3.2rem);font-weight:500}
+
+/* Sobre Erika */
+.phil-photo{position:relative;display:grid;place-items:center;background-color:var(--beige)}
+.ph-note{display:none;flex-direction:column;align-items:center;gap:.8rem;max-width:15rem;text-align:center;font-size:.92rem;color:var(--deep);padding:1rem}
+.ph-empty{border:1px dashed var(--coffee)}
+.ph-empty .ph-note{display:flex}
+.phil-copy .lead-in{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.38;color:var(--ink)}
+.phil-copy .btn-line{margin-top:1.2rem}
+@media (max-width:800px){.phil-grid{grid-template-columns:1fr}.phil-photo{max-height:28rem}.exp{grid-template-columns:1fr 1fr}.exp-item,.exp-item:nth-child(n){grid-column:span 1;min-height:11rem}.exp-item:nth-child(6){grid-column:span 2;min-height:8rem}}
+
+/* Contacto */
+.contact-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+@media (max-width:800px){.contact-grid{grid-template-columns:1fr}.contact-btns>*{flex:1 1 100%;text-align:center}}
+
+/* WhatsApp flotante */
+.wa-fab{position:fixed;right:clamp(.9rem,3vw,1.6rem);bottom:calc(clamp(.9rem,3vw,1.6rem) + env(safe-area-inset-bottom,0px));z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--ivory);box-shadow:0 10px 24px -10px rgba(36,33,31,.6);transition:transform .4s var(--ease),background .4s}
+.wa-fab:hover{transform:scale(1.07);background:var(--coffee)}
+body.menu-open .wa-fab{display:none}
