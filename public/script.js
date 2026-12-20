@@ -249,14 +249,13 @@ updateWaBtn();
 
 $("#form").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#fName"), contact = $("#fContact"), note = $("#formNote");
+  const name = $("#fName"), note = $("#formNote");
   const missingName = !name.value.trim();
   name.classList.toggle("bad", missingName);
   if (missingName) { note.textContent = "Completa tu nombre para continuar."; name.focus(); return; }
-  const date = $("#fDate").value.trim(), msg = $("#fMsg").value.trim(), alternateContact = contact.value.trim();
+  const date = $("#fDate").value.trim(), msg = $("#fMsg").value.trim();
   const text = `Hola, soy ${name.value.trim()}. Me gustaría consultar disponibilidad para una sesión de ${fType.value.toLowerCase()}.` +
-    (date ? ` Fecha aproximada: ${date}.` : "") + (msg ? ` ${msg}` : "") +
-    (alternateContact ? ` Mi contacto alternativo: ${alternateContact}.` : "");
+    (date ? ` Fecha aproximada: ${date}.` : "") + (msg ? ` ${msg}` : "");
   note.textContent = "Abriendo WhatsApp con tu consulta. La disponibilidad se confirma contigo directamente.";
   window.open(waUrl(text), "_blank", "noopener");
 });
