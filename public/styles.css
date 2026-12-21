@@ -34,14 +34,21 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 
 /* HERO: la foto "se revela" como una copia en el cuarto oscuro */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);overflow:hidden;background:var(--deep)}
-.hero-photo{position:absolute;inset:-6% 0;background-size:cover;background-position:center top;filter:sepia(.9) brightness(.35) blur(14px);transform:scale(1.12);animation:develop 3.2s var(--ease) .2s forwards}
-@keyframes develop{to{filter:sepia(0) brightness(1) blur(0);transform:scale(1)}}
+.hero-photo{position:absolute;inset:-6% -1%;background-size:cover;background-position:center top;opacity:.72;transform:scale(1.08) translateX(1%);animation:develop 2.8s var(--ease) .1s both}
+@keyframes develop{to{opacity:1;transform:scale(1.02) translateX(1%)}}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,33,31,.35) 0%,rgba(36,33,31,.05) 40%,rgba(36,33,31,.72) 100%)}
-.hero-text{position:relative;padding:0 clamp(1.2rem,6vw,6rem) clamp(5rem,12vh,8rem);max-width:56rem;opacity:0;animation:fadein 1.6s var(--ease) 1.4s forwards}
+.hero-text{position:relative;padding:0 clamp(1.2rem,6vw,6rem) clamp(5rem,12vh,8rem);max-width:56rem;opacity:0;animation:fadein .9s var(--ease) .15s both}
 @keyframes fadein{to{opacity:1}}
 .hero-name{font-size:1.05rem;margin-bottom:1.2rem;color:var(--cream)}
 .hero h1{font-size:clamp(2.4rem,6vw,4.9rem);margin-bottom:1.2rem}
-.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34rem;color:var(--cream);margin-bottom:2rem}
+.hero-letter{display:inline-block;opacity:0;transform:translateY(.28em);animation:hero-letter-in .58s var(--ease) calc(160ms + var(--letter-delay)) both}
+@keyframes hero-letter-in{to{opacity:1;transform:translateY(0)}}
+.scroll-letters .scroll-letter{display:inline-block;opacity:0;transform:translateY(.2em)}
+.scroll-letters.in .scroll-letter{animation:hero-letter-in .48s var(--ease) var(--letter-delay) both}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34rem;color:var(--cream);margin-bottom:2rem;opacity:0;animation:hero-content-in .8s var(--ease) 1.35s both}
+.hero-cta{opacity:0;animation:hero-content-in .8s var(--ease) 1.8s both}
+@keyframes hero-content-in{to{opacity:1;transform:translateY(0)}}
+.hero-sub,.hero-cta{transform:translateY(10px)}
 .btn-ghost{display:inline-block;text-decoration:none;color:var(--white);border:1px solid rgba(255,255,255,.8);padding:.8rem 1.8rem;transition:background .4s,color .4s}
 .btn-ghost:hover{background:var(--white);color:var(--ink)}
 .scroll-cue{position:absolute;right:clamp(1.2rem,4vw,3.5rem);bottom:2rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.9rem;text-decoration:none;color:var(--cream);writing-mode:vertical-rl;opacity:0;animation:fadein 1s ease 2.6s forwards}
@@ -161,13 +168,13 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   .cat h3{font-size:1.35rem}
   .cat p{font-size:.9rem}
   .masonry{columns:1}
-  .hero-photo{inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#000;filter:none;transform:none;animation:none}
+  .hero-photo{inset:0;background-image:url("fotos/familia-movil.jpeg")!important;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#000;opacity:1;filter:none;transform:none;animation:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
-  .hero-photo{filter:none;transform:none}
-  .hero-text,.scroll-cue{opacity:1}
+  .hero-photo{filter:none;opacity:1;transform:none}
+  .hero-text,.scroll-cue,.hero-letter,.scroll-letter,.hero-sub,.hero-cta{opacity:1;animation:none;transform:none}
   .reveal,.rise{clip-path:none;opacity:1;transform:none}
 }
 

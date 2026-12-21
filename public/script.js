@@ -75,6 +75,26 @@ const SITE = {
 /* ============ Utilidades ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function splitLetters(element, className, delayStep = 35) {
+  const text = element.textContent;
+  const letters = document.createDocumentFragment();
+  element.setAttribute("aria-label", text);
+  Array.from(text).forEach((character, index) => {
+    if (/\s/.test(character)) {
+      letters.appendChild(document.createTextNode(character));
+      return;
+    }
+    const letter = document.createElement("span");
+    letter.className = className;
+    letter.setAttribute("aria-hidden", "true");
+    letter.style.setProperty("--letter-delay", `${index * delayStep}ms`);
+    letter.textContent = character;
+    letters.appendChild(letter);
+  });
+  element.replaceChildren(letters);
+}
+const heroTitle = $(".hero h1");
+if (heroTitle) splitLetters(heroTitle, "hero-letter");
 
 // Imagen de muestra (SVG). Reemplazar con fotos reales usando "src".
 function sample(label, ratio, tones, seed = 1) {
@@ -340,6 +360,11 @@ const io = "IntersectionObserver" in window && !reduce
   : null;
 function watch(el) { io ? io.observe(el) : el.classList.add("in"); }
 document.querySelectorAll(".rise,.reveal,.sec-head,.phil-copy,.contact-copy,.form").forEach(el => { el.classList.add(el.classList.contains("reveal") ? "reveal" : "rise"); watch(el); });
+document.querySelectorAll("main > section:not(.hero) h2").forEach(el => {
+  splitLetters(el, "scroll-letter", 24);
+  el.classList.add("scroll-letters");
+  watch(el);
+});
 
 /* ============ Vista de categoría ============ */
 const view = $("#catView"), masonry = $("#masonry");
