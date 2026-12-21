@@ -281,13 +281,21 @@ const ROUTES = {
   camara: "camara",
   contacto: "contacto"
 };
+const ROUTE_SECTIONS = {
+  personal: ["filosofia", "camara"],
+  camara: ["filosofia", "camara"]
+};
 function routeFromPath() {
   return location.pathname.replace(/\/+$/, "").split("/").pop();
 }
 function goToRoute(route, { push = true, behavior = reduce ? "auto" : "smooth" } = {}) {
-  const section = document.getElementById(ROUTES[route]);
-  if (!section) return;
-  document.querySelectorAll("main > section").forEach(item => { item.hidden = item !== section; });
+  if (!ROUTES[route]) return;
+  const sections = (ROUTE_SECTIONS[route] || [ROUTES[route]])
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  if (!sections.length) return;
+  const visibleSections = new Set(sections);
+  document.querySelectorAll("main > section").forEach(item => { item.hidden = !visibleSections.has(item); });
   const path = `/${route}`;
   if (push && location.pathname !== path) history.pushState({ route }, "", path);
   toggleMenu(false);

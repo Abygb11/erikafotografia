@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="fotos/unicas.jpeg">
 <link rel="stylesheet" href="styles.css?v=9">
 <link rel="stylesheet" href="extra.css?v=4">
-<link rel="stylesheet" href="pages.css?v=6">
+<link rel="stylesheet" href="pages.css?v=7">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -31,7 +31,6 @@
   <nav id="menu" class="menu" aria-label="Principal">
     <a href="/galeria" data-route="galeria">Portafolio</a>
     <a href="/paquetes" data-route="paquetes">Paquetes</a>
-    <a href="/camara" data-route="camara">A través del lente</a>
     <a href="/personal" data-route="personal">Biografía</a>
     <a class="menu-cta" href="/contacto" data-route="contacto">Haz tu reservación</a>
   </nav>
@@ -71,7 +70,7 @@
   <!-- PAQUETES -->
   <section class="pk-sec" id="paquetes">
     <div class="sec-head">
-      <p class="eyebrow">Sesiones y paquetes</p>
+      <p class="eyebrow">Paquetes</p>
       <h2>Una colección para cada momento de tu vida</h2>
       <p>Elige el tipo de sesión, compara los paquetes y consulta por WhatsApp.</p>
     </div>
@@ -79,7 +78,26 @@
     <div class="pk-panel" id="pkPanel" aria-live="polite"></div>
   </section>
 
-  <!-- CÃƒÂMARA INTERACTIVA -->
+  <!-- SOBRE ERIKA -->
+  <section class="phil" id="filosofia">
+    <div class="phil-grid">
+      <div class="phil-photo" id="philPhoto">
+        <img class="phil-image" src="fotos/erika.jpeg">
+        <span class="ph-note"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Espacio reservado para una fotografía de Erika trabajando</span>
+      </div>
+      <div class="phil-copy">
+        <p class="eyebrow">Biografía</p>
+        <h2>Detrás de cada fotografía, hay una historia.</h2>
+        <p class="lead-in" data-site="about1"></p>
+        <p data-site="about2"></p>
+        <p data-site="about3"></p>
+        <a class="btn-line" href="/contacto" data-route="contacto">Conversemos sobre tu sesión</a>
+      </div>
+    </div>
+    <div class="exp" id="exp"></div>
+  </section>
+
+  <!-- CAMARA INTERACTIVA -->
   <section class="cam" id="camara" aria-label="Cámara interactiva con mis fotografías">
     <div class="cam-stage">
       <div class="cam-backdrop" aria-hidden="true"></div>
@@ -104,7 +122,6 @@
         <div class="cam-shot" id="camShot"></div>
       </div>
       <div class="cam-text" id="camText">
-        
         <h2>Mira mi trabajo desde otra perspectiva</h2>
         <p class="cam-sub">Arrastra para explorar la cámara y descubrir distintas historias.</p>
       </div>
@@ -123,24 +140,6 @@
       </div>
       <div class="cam-flash" id="camFlash"></div>
     </div>
-  </section>
-  <!-- SOBRE ERIKA -->
-  <section class="phil" id="filosofia">
-    <div class="phil-grid">
-      <div class="phil-photo" id="philPhoto">
-        <img class="phil-image" src="fotos/erika.jpeg">
-        <span class="ph-note"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Espacio reservado para una fotografía de Erika trabajando</span>
-      </div>
-      <div class="phil-copy">
-        <p class="eyebrow">Biografía</p>
-        <h2>Detrás de cada fotografía, hay una historia.</h2>
-        <p class="lead-in" data-site="about1"></p>
-        <p data-site="about2"></p>
-        <p data-site="about3"></p>
-        <a class="btn-line" href="/contacto" data-route="contacto">Conversemos sobre tu sesión</a>
-      </div>
-    </div>
-    <div class="exp" id="exp"></div>
   </section>
 
   <!-- CONTACTO -->
@@ -173,7 +172,7 @@
     </div>
   </section>
 </main>
-<script>(function(){var r=location.pathname.replace(/\/+$/,"").split("/").pop(),m={inicio:"inicio",galeria:"galeria",paquetes:"paquetes",personal:"filosofia",camara:"camara",contacto:"contacto"},id=m[r]||"inicio";document.body.dataset.page=m[r]?r:"inicio";document.querySelectorAll("main>section").forEach(function(e){e.hidden=e.id!==id})})();</script>
+<script>(function(){var r=location.pathname.replace(/\/+$/,"").split("/").pop(),m={inicio:"inicio",galeria:"galeria",paquetes:"paquetes",personal:"filosofia",camara:"camara",contacto:"contacto"},id=m[r]||"inicio",visible=r==="personal"||r==="camara"?["filosofia","camara"]:[id];document.body.dataset.page=m[r]?r:"inicio";document.querySelectorAll("main>section").forEach(function(e){e.hidden=visible.indexOf(e.id)===-1})})();</script>
 <footer class="foot">
   <span>© <span id="year"></span> <span data-site="name">Erika Bonilla</span> Fotografía</span>
   <a href="/inicio" data-route="inicio">Volver al inicio</a>
@@ -206,9 +205,9 @@
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 <script src="app.js?v=3"></script>
-<script src="pages.js?v=4"></script>
+<script src="pages.js?v=5"></script>
 <script type="module" src="camara3d.js?v=5"></script>
 </body>
 </html>
