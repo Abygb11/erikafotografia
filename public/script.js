@@ -213,7 +213,7 @@ SITE.experiences.forEach(([t, d]) => {
 const fType = $("#fType");
 function renderFormTypes() {
   const v = fType.value; fType.innerHTML = "";
-  [...SITE.categories.map(c => c.form || c.name), "Otro"].forEach(t => fType.add(new Option(t, t)));
+  [...SITE.categories.map(c => c.form || c.name), "Personalizado"].forEach(t => fType.add(new Option(t, t)));
   if (v) fType.value = v;
 }
 renderFormTypes();
@@ -254,7 +254,8 @@ $("#form").addEventListener("submit", e => {
   name.classList.toggle("bad", missingName);
   if (missingName) { note.textContent = "Completa tu nombre para continuar."; name.focus(); return; }
   const date = $("#fDate").value.trim(), msg = $("#fMsg").value.trim();
-  const text = `Hola, soy ${name.value.trim()}. Me gustaría consultar disponibilidad para una sesión de ${fType.value.toLowerCase()}.` +
+  const sessionType = fType.value === "Personalizado" ? "personalizada" : `de ${fType.value.toLowerCase()}`;
+  const text = `Hola, soy ${name.value.trim()}. Me gustaría consultar disponibilidad para una sesión ${sessionType}.` +
     (date ? ` Fecha aproximada: ${date}.` : "") + (msg ? ` ${msg}` : "");
   note.textContent = "Abriendo WhatsApp con tu consulta. La disponibilidad se confirma contigo directamente.";
   window.open(waUrl(text), "_blank", "noopener");
