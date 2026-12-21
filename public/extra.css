@@ -8,6 +8,8 @@
 /* Nav sobre la foto */
 body:not(.menu-open) .nav:not(.solid){color:var(--white)}
 body:not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0) invert(1)}
+body:not([data-page="inicio"]):not(.menu-open) .nav:not(.solid){background:rgba(241,235,226,.97);color:var(--deep);backdrop-filter:blur(8px);border-bottom:1px solid rgba(216,194,189,.7);box-shadow:0 1px 0 rgba(73,60,52,.06)}
+body:not([data-page="inicio"]):not(.menu-open) .nav:not(.solid) .brand-mark{filter:brightness(0)}
 
 /* Hero */
 .hero-text{padding-bottom:clamp(5.5rem,13vh,8.5rem)}
