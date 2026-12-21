@@ -32,6 +32,11 @@
   const hide = () => hint.classList.add("gone");
   stage.addEventListener("pointerdown", hide);
   stage.addEventListener("touchstart", hide, { passive: true });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("camera-visible", entry.isIntersecting);
+    }).observe(stage);
+  }
   document.addEventListener("route", e => { if (e.detail === "personal" || e.detail === "camara") hint.classList.remove("gone"); });
 
   /* Menú: cerrar al tocar fuera o con Escape */
