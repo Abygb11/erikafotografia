@@ -161,6 +161,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
   .cat h3{font-size:1.35rem}
   .cat p{font-size:.9rem}
   .masonry{columns:1}
+  .hero-photo{inset:0;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#000;filter:none;transform:none;animation:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

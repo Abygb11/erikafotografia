@@ -34,6 +34,7 @@ body[data-page="personal"] .menu a[data-route="personal"]::after{transform:scale
 #camara .cam-stage{min-height:0;height:100svh}
 .cam-title{position:absolute;left:0;right:0;top:.75rem;z-index:3;text-align:center;padding:0 1.2rem;pointer-events:none}
 .cam-title h2{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:500;color:var(--ink);letter-spacing:-.01em}
+@media (max-width:600px){.cam-title{top:clamp(4.5rem,8vh,5rem)}}
 body[data-page="personal"] .nav,body[data-page="camara"] .nav{transition:background .4s,color .4s,padding .4s,transform .3s ease,opacity .3s ease,visibility .3s}
 body.camera-visible:not(.menu-open) .nav{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-events:none}
 .cam-hint{position:absolute;z-index:3;left:50%;bottom:clamp(1.4rem,6vh,3rem);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.25rem;text-align:center;width:min(92vw,22rem);padding:.9rem 1.2rem;border-radius:18px;background:rgba(250,248,244,.82);backdrop-filter:blur(8px);color:var(--ink);pointer-events:none;box-shadow:0 8px 30px rgba(73,60,52,.15);transition:opacity .6s,transform .6s}
